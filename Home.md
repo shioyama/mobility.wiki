@@ -1,4 +1,4 @@
-Welcome to the Mobility wiki. Here you'll find more detail than the README, and a more user-friendly format than the API documentation.
+Welcome to the Mobility wiki. Here you'll find more detail than the README, in a more user-friendly format than the API documentation.
 
 - [[Roadmap]]
 - [[Backends]]
