@@ -1,1 +1,3 @@
-Coming soon.
+In Mobility, a "backend" is a class that encapsulates all the logic dealing with how to store and retrieve translations. Concretely speaking, this is simply a class with a few standard methods that inherits from [`Mobility::Backend`](http://www.rubydoc.info/gems/mobility/Mobility/Backend).
+
+You initialize a backend by passing it a model and an attribute, and the backend can then be used to read and write translations of that attribute on the model.
