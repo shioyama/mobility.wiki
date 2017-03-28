@@ -97,4 +97,4 @@ setup do |attributes, options|
 end
 ```
 
-This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options.
+This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options. The `options[:class_name]` is created in the `configure!` method, based on the value of `type` passed in to `translates` (either `string` or `text`).
