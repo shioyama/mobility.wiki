@@ -98,3 +98,27 @@ end
 ```
 
 This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options. The `options[:class_name]` is created in the `configure!` method, based on the value of `type` passed in to `translates` (either `string` or `text`).
+
+With this setup in place, the `read` and `write` methods are very simple:
+
+```ruby
+def read(locale, **_)
+  translation_for(locale).value
+end
+```
+
+... where `translation_for` is a private method that fetches a translation from associated translations defined above in the `setup` block:
+
+```ruby
+def translation_for(locale)
+  translation = translations.find { |t| t.key == attribute && t.locale == locale.to_s }
+  translation ||= translations.build(locale: locale, key: attribute)
+  translation
+end
+
+def translations
+  model.send(association_name)
+end
+```
+
+That may seem a bit tricky, but it is very tightly encapsulated so that it can be seen all in one place. Other backends have their own ways of handling translation, but each one follows this same pattern, so although the code may be difficult to parse at first glance, once you see the pattern it becomes easier to understand Mobility as a whole, and what it is trying to do.
