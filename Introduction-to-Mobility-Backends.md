@@ -74,4 +74,27 @@ class MyBackend
 end
 ```
 
-The `read` and `write` methods were mentioned earlier. `configure!` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model.
+The `read` and `write` methods were mentioned earlier. `configure!` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model; this makes it an ideal place to add any methods or do any other setup stuff that needs to be done for translations to work.
+
+The ActiveRecord KeyValue backend, for example, has this code in its `setup` block:
+
+```ruby
+setup do |attributes, options|
+  association_name   = options[:association_name]
+  translations_class = options[:class_name]
+
+  # ...
+
+  has_many association_name, ->{ where key: attributes },
+    as: :translatable,
+    class_name: translations_class,
+    dependent:  :destroy,
+    inverse_of: :translatable,
+    autosave:   true
+
+  # ...
+
+end
+```
+
+This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options.
