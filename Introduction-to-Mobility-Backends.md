@@ -1,8 +1,11 @@
 In Mobility, a "backend" is a class that encapsulates all the logic dealing with how to store and retrieve translations. Concretely speaking, this is simply a class with a few standard methods that inherits from [`Mobility::Backend`](http://www.rubydoc.info/gems/mobility/Mobility/Backend).
 
-You initialize a backend by passing it a model and an attribute, and the backend can then be used to read and write translations of that attribute on the model.
+Using Mobility Backends
+-----------------------
 
-If you setup a model using the default `KeyValue` backend, like this:
+You initialize a backend by passing it a model, an attribute, and a set of options, and the backend can then be used to read and write translations of that attribute on the model. The first time you read or write to a translated attribute on a model, Mobility instantiates a backend this way and then uses it to get and set translations ([here](https://github.com/shioyama/mobility/blob/4286a4fa84ba5fe2723245f1191650d8ee21dfda/lib/mobility/attributes.rb#L197) is where that actually happens).
+
+Let's make that a bit more concrete. If you setup a model using the default `KeyValue` backend, like this:
 
 ```ruby
 class Post < ActiveRecord::Base
@@ -37,3 +40,38 @@ post.title_backend.write(:en, "foo")
 post.title_backend.read(:en)
 #=> "foo"
 ```
+
+The magic of handling translations in Mobility &#8211; whether the translations are stored in different tables, or on special columns, or anywhere else &#8211; basically boils down to these two `read` and `write` methods on the backend.
+
+Designing Mobility Backends
+---------------------------
+
+Why is this special? Well, take a look at how other translation gems deal with managing translations, and you'll see that they add many methods to the model class, in many different ways, with special mechanisms for implementing things like cacheing, locale fallbacks, dirty tracking, etc.
+
+With Mobility, *everything* is encapsulated in one class and modules modifying the class. So to understand how a backend works, you literally only need to look at one class. This makes it very easy to handle many different translation strategies, since they all follow the same format.
+
+So what is that format? It's described in the [API documentation for the `Mobility::Backend` module](http://www.rubydoc.info/gems/mobility/Mobility/Backend), which we'll reproduce here:
+
+```ruby
+class MyBackend
+  include Mobility::Backend
+
+  def read(locale, **options)
+    # ...
+  end
+
+  def write(locale, value, **options)
+    # ...
+  end
+
+  def self.configure!(options)
+    # ...
+  end
+
+  setup do |attributes, options|
+    # Do something with attributes and options in context of model class.
+  end
+end
+```
+
+The `read` and `write` methods were mentioned earlier. `configure!` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model.
