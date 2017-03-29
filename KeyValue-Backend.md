@@ -96,4 +96,4 @@ translation ||= translations.build(locale: locale, key: "title")
 translation.value
 ```
 
-So it finds the translation from all translations associated with the model which has a key "title" and a locale equal to `Mobility.locale`. If such a translation does not exist, it builds one. It then returns the value.
+So it finds the translation from all translations associated with the model which has a key "title" and a locale equal to `Mobility.locale`. If such a translation does not exist, it builds one. It then returns the value. Setting is much the same, with the value of the translation updated to a new value.
