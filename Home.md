@@ -6,7 +6,7 @@ One of the main points of confusion is about the whole concept of a "backend", w
 
 - [[Introduction to Mobility Backends]]
 - Backends:
-  - [[KeyValue Backend]]
+  - [[KeyValue Backend]] (default)
   - [[Table Backend]] (Globalize-like)
   - [[Column Backend]] (Traco-like)
   - [[Postgres Backends]]
