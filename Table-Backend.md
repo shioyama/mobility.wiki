@@ -1,4 +1,4 @@
-The Table backend stores translation in a model-specific table. For a model `Post` with a table `posts`, the translation table would be `post_translations`.
+The Table backend stores translation in a model-specific table. For a model `Post` with a table `posts`, the translation table would be `post_translations`. The translation table has columns for every translated attribute, as well as a column for the locale and a foreign key pointing to the model table (`post_id`).
 
 A detailed description of this backend is provided as "Strategy #2" in [this blog post](http://dejimata.com/2017/3/3/translating-with-mobility).
 
