@@ -41,7 +41,7 @@ To understand how this works, suppose we have a model `Post`:
 class Post < ActiveRecord::Base
   include Mobility
   translates :title,   backend: :key_value, type: :string
-  translates :content, backend: :key_value, type: text
+  translates :content, backend: :key_value, type: :text
 end
 ```
 
