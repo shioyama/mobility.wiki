@@ -12,6 +12,8 @@ Unlike the default KeyValue backend, for the Table backend you will need to gene
 rails generate mobility:translations post title:string content:text
 ```
 
+(Pass `--backend=table` as an option if your default backend is something else.)
+
 This will generate a migration to create the following table:
 
 ```ruby
