@@ -67,7 +67,7 @@ end
 
 So the backend adds associations for each `type`, scoped to only include translations whose keys are `:title` and `:content`, respectively.
 
-The classes `Mobility::ActiveRecord::StringTranslation` and `Mobility::ActiveRecord::TextTranslation` both inherit from [`Mobility::ActiveRecord::Translation`](http://www.rubydoc.info/gems/mobility/Mobility/ActiveRecord/Translation), which is an abstract class:
+The classes [`Mobility::ActiveRecord::StringTranslation`](http://www.rubydoc.info/gems/mobility/Mobility/ActiveRecord/StringTranslation) and [`Mobility::ActiveRecord::TextTranslation`](http://www.rubydoc.info/gems/mobility/Mobility/ActiveRecord/TextTranslation) both inherit from [`Mobility::ActiveRecord::Translation`](http://www.rubydoc.info/gems/mobility/Mobility/ActiveRecord/Translation), which is an abstract class:
 
 ```ruby
 module Mobility
