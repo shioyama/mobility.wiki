@@ -4,6 +4,8 @@ A detailed description of this backend is provided as "Strategy #2" in [this blo
 
 <img src="http://dejimata.com/img/globalize_strategy.png" />
 
+## Generating the Translation Table
+
 Unlike the default KeyValue backend, for the Table backend you will need to generate and run a migration for each translated model. Mobility has a built-in generator for this. If your default backend is set to `:table`, and you want to translate a model `Post` to add translated columns `title` (string) and `content` (text), here is how you would do it:
 
 ```
