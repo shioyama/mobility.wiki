@@ -12,4 +12,19 @@ Although it is quite simple to add columns to the model table, there is a built-
 rails generate mobility:translations post title:string content:text
 ```
 
-(Pass `--backend=column` as an option if your default backend is something else.)
+(Pass `--backend=column` as an option if your default backend is something else. Note that you must have already created the `posts` table for this generator to work.)
+
+If your available locales are English, French and Japanese, this will generate a migration like this:
+
+```ruby
+class CreatePostTitleAndContentTranslationsForMobilityColumnBackend < ActiveRecord::Migration[5.0]
+  def change
+    add_column :posts, :title_en, :string
+    add_column :posts, :title_fr, :string
+    add_column :posts, :title_ja, :string
+    add_column :posts, :content_en, :text
+    add_column :posts, :content_fr, :text
+    add_column :posts, :content_ja, :text
+  end
+end
+```
