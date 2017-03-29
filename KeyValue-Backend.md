@@ -85,5 +85,15 @@ module Mobility
 end
 ```
 
-Since the class itself is abstract, it has no table; the table is set in the descendants `Mobility::ActiveRecord::StringTranslation` and `Mobility::ActiveRecord::TextTranslation` to `mobility_string_translations` and `mobility_text_translations`, respectively. The different tables is actually the *only* difference between these classes, and the only difference between the tables is that their `value` columns are of different types (string/text), and that the string table has one additional index on value.
+Since the class itself is abstract, it has no table; the table is set in the descendants to `mobility_string_translations` and `mobility_text_translations`, respectively. The different tables is actually the *only* difference between the string and text translation classes, and the only difference between the tables is that their `value` columns are of different types (string/text) (and that the string table has one additional index on value).
 
+When you get a value with `post.title`, the backend does roughly the following to get the value:
+
+```ruby
+locale = Mobility.locale
+translation = mobility_string_translations.find { |t| t.key == "title" && t.locale == locale.to_s }
+translation ||= translations.build(locale: locale, key: "title")
+translation.value
+```
+
+So it finds the translation from all translations associated with the model which has a key "title" and a locale equal to `Mobility.locale`. If such a translation does not exist, it builds one. It then returns the value.
