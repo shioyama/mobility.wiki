@@ -3,3 +3,27 @@ The Table backend stores translation in a model-specific table. For a model `Pos
 A detailed description of this backend is provided as "Strategy #2" in [this blog post](http://dejimata.com/2017/3/3/translating-with-mobility).
 
 <img src="http://dejimata.com/img/globalize_strategy.png" />
+
+Unlike the default KeyValue backend, for the Table backend you will need to generate and run a migration for each translated model. Mobility has a built-in generator for this. If your default backend is set to `:table`, and you want to translate a model `Post` to add translated columns `title` (string) and `content` (text), here is how you would do it:
+
+```
+rails generate mobility:translations post title:string content:text
+```
+
+This will generate a migration to create the following table:
+
+```ruby
+create_table :post_translations do |t|
+  t.string :title
+  t.text :content
+
+  t.string  :locale, null: false
+  t.integer :post_id, null: false
+
+  t.timestamps null: false
+end
+
+add_index :post_translations, :post_id, name: :index_post_translations_on_post_id
+add_index :post_translations, :locale, name: :index_post_translations_on_locale
+add_index :post_translations, [:post_id, :locale], name: :index_post_translations_on_post_id_and_locale, unique: true
+```
