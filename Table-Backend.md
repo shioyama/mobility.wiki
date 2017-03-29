@@ -25,3 +25,5 @@ create_table "post_translations", force: :cascade do |t|
   t.index ["post_id"], name: "index_post_translations_on_post_id"
 end
 ```
+
+As can be seen, the translations table has two attribute columns, `title` and `content`, as well as a `locale` column, timestamps, and a reference to the post (`post_id`), as well as some indices to speed up translation retrieval. Note that the index on `post_id` and `locale` is *unique*, since normally you  would never have more than one translation for a given locale on a given record.
