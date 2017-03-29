@@ -13,17 +13,15 @@ rails generate mobility:translations post title:string content:text
 This will generate a migration to create the following table:
 
 ```ruby
-create_table :post_translations do |t|
-  t.string :title
-  t.text :content
-
-  t.string  :locale, null: false
-  t.integer :post_id, null: false
-
-  t.timestamps null: false
+create_table "post_translations", force: :cascade do |t|
+  t.string   "title"
+  t.text     "content"
+  t.string   "locale",     null: false
+  t.integer  "post_id",    null: false
+  t.datetime "created_at", null: false
+  t.datetime "updated_at", null: false
+  t.index ["locale"], name: "index_post_translations_on_locale"
+  t.index ["post_id", "locale"], name: "index_post_translations_on_post_id_and_locale", unique: true
+  t.index ["post_id"], name: "index_post_translations_on_post_id"
 end
-
-add_index :post_translations, :post_id, name: :index_post_translations_on_post_id
-add_index :post_translations, :locale, name: :index_post_translations_on_locale
-add_index :post_translations, [:post_id, :locale], name: :index_post_translations_on_post_id_and_locale, unique: true
 ```
