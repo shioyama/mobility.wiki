@@ -38,7 +38,7 @@ Both tables have a `translatable_type` string column, because these will be used
 To understand how this works, suppose we have a model `Post`:
 
 ```ruby
-class Post < ActiveRecord::Base
+class Post < ApplicationRecord
   include Mobility
   translates :title,   backend: :key_value, type: :string
   translates :content, backend: :key_value, type: :text
@@ -48,7 +48,7 @@ end
 The backend will create associations on the class roughly resulting in:
 
 ```ruby
-class Post < ActiveRecord::Base
+class Post < ApplicationRecord
   has_many :mobility_string_translations, ->{ where key: [:title] },
     as:         :translatable,
     class_name: Mobility::ActiveRecord::StringTranslation,
