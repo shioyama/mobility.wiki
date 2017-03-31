@@ -11,9 +11,38 @@ For hstore, just replace "jsonb" with "hstore". Once the migration is created, r
 Using the backend is then as simple as setting your default backend to `:jsonb` (or `:hstore`), and defining the attributes on the model:
 
 ```ruby
-class Post < ActiveRecord::Base
+class Post < ApplicationRecord
   include Mobility
   translates :title
   translates :content
+end
+```
+
+Translated attributes `title` and `content` are now available. Behind the scenes, when you store values in different locales, Mobility saves these to a single hash for the attribute. You can see the hash using `read_attribute`:
+
+```ruby
+post = Post.create(title: "foo")
+post.title
+#=> "foo"
+Mobility.with_locale(:ja) { post.title = "あああ" }
+post.save
+post = Post.first
+post.read_attribute(:title)
+#=> {"en"=>"foo", "ja"=>"あああ"}
+```
+
+Mobility also provides querying shortcuts (as with other backends), so you can easily query by translated attribute using the `i18n` scope (or `i18n` dataset for Sequel users):
+
+```ruby
+Post.i18n.where(title: "foo").to_sql
+#=> SELECT "posts".* FROM "posts" WHERE ("posts"."title" @> '{"en":"foo"}')
+```
+
+As with other backends, if you would prefer to directly extend the query methods on your model, you can set the default scope to `i18n`:
+
+```ruby
+class Post < ApplicationRecord
+  translates :title, :content
+  default_scope { i18n }
 end
 ```
