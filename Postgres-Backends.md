@@ -13,8 +13,7 @@ Using the backend is then as simple as setting your default backend to `:jsonb` 
 ```ruby
 class Post < ApplicationRecord
   include Mobility
-  translates :title
-  translates :content
+  translates :title, :content
 end
 ```
 
