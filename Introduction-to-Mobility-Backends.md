@@ -8,7 +8,7 @@ You initialize a backend by passing it a model, an attribute, and a set of optio
 Let's make that a bit more concrete. If you setup a model using the default `KeyValue` backend, like this:
 
 ```ruby
-class Post < ActiveRecord::Base
+class Post < ApplicationRecord
   include Mobility
   translates :title,   type: :string
   translates :content, type: :text
