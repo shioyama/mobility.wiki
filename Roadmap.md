@@ -2,6 +2,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 
 - [ ] Demo app to demonstrate how to use Mobility
 - [ ] Full support for Rails 4.2
+- [ ] Performance testing
 - [ ] Support for Hanami as alternative framework
 - [ ] Adding Mobility support to other projects
   - [ ] Spree
