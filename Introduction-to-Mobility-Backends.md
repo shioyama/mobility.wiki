@@ -64,7 +64,7 @@ class MyBackend
     # ...
   end
 
-  def self.configure!(options)
+  def self.configure(options)
     # ...
   end
 
@@ -74,7 +74,7 @@ class MyBackend
 end
 ```
 
-The `read` and `write` methods were mentioned earlier. `configure!` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model; this makes it an ideal place to add any methods or do any other setup stuff that needs to be done for translations to work.
+The `read` and `write` methods were mentioned earlier. `configure` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model; this makes it an ideal place to add any methods or do any other setup stuff that needs to be done for translations to work.
 
 The ActiveRecord KeyValue backend, for example, has this code in its `setup` block:
 
@@ -97,7 +97,7 @@ setup do |attributes, options|
 end
 ```
 
-This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options. The `options[:class_name]` is created in the `configure!` method, based on the value of `type` passed in to `translates` (either `string` or `text`).
+This creates a polymorphic association for translations on the model class, using the association name that is passed in from the options. The `options[:class_name]` is created in the `configure` method, based on the value of `type` passed in to `translates` (either `string` or `text`).
 
 With this setup in place, the `read` and `write` methods are very simple:
 
