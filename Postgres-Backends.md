@@ -6,7 +6,16 @@ To use either of these backends, you will need to first add a column on your mod
 rails generate migration AddTitleAndContentToPosts title:jsonb content:jsonb
 ```
 
-For hstore, just replace "jsonb" with "hstore". Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty string (`''`)**, then run the migration with `rake db:migrate` to add the column(s) to your model table.
+For hstore, just replace "jsonb" with "hstore". Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty string (`''`)**, so it looks like this:
+
+```ruby
+def change
+  add_column :posts, :title, :jsonb, default: ''
+  add_column :posts, :content, :jsonb, default: ''
+end
+```
+
+Then run the migration with `rake db:migrate` to add the column(s) to your model table.
 
 Using the backend is then as simple as setting your default backend to `:jsonb` (or `:hstore`), and defining the attributes on the model:
 
