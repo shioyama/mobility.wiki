@@ -1,6 +1,6 @@
 Here's a roadmap of stuff I'd like to do on Mobility:
 
-- [ ] Add support for uniqueness validation
+- [X] Add support for uniqueness validation
 - [ ] Demo app to demonstrate how to use Mobility
 - [ ] Full support for Rails 4.2
 - [ ] Performance testing
