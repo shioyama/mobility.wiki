@@ -1,4 +1,4 @@
-A common use case involves translating content using a form. Here we look at some issues with this use case and ways to solve them.
+A common use case involves translating content using a form (in Rails). Here we look at some issues with this use case and ways to solve them.
 
 ## Fallbacks
 
