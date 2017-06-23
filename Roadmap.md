@@ -2,6 +2,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 
 - [X] Add support for uniqueness validation
 - [X] Resolve deprecation warnings in Rails 5.1
+- [ ] Support Sequel version >= 4.46.0
 - [ ] Demo app to demonstrate how to use Mobility
 - [ ] Full support for Rails 4.2
 - [ ] Performance testing
