@@ -1,13 +1,13 @@
 A common use case involves translating content using a form (in Rails). Here we look at some issues with this use case and ways to solve them.
 
-## Fallbacks
+## Fallbacks / Default
 
-If you define fallbacks on your model, by default you will see the fallback locale value of an attribute in the form if the value in the current locale is not available. Submitting the form will then save this fallback value, which is not generally what you would want. (See [this issue](https://github.com/shioyama/mobility/issues/40) for reference).
+If you define fallbacks or a default value on your model, you will see the fallback locale value or default value of an attribute in the form if the value in the current locale is not available. Submitting the form will then save this fallback or default value, which is not generally what you would want. (See [this issue](https://github.com/shioyama/mobility/issues/40) for reference).
 
-To solve this, you can pass a `fallback` option to the attribute reader to disable using fallbacks:
+To solve this, you can pass a `fallback` and/or `default` option to the attribute reader to disable using fallbacks/default:
 
 ```ruby
-post.title(fallback: false)
+post.title(fallback: false, default: nil)
 #=> returns the actual value of the title, in the current locale, or nil if it is nil
 ```
 
@@ -18,7 +18,7 @@ In your form, you can set this as the default value for every translatable attri
 
   ...
   <%= f.label :title %>:
-  <%= f.text_field :title, value: @post.title(fallback: false) %><br />
+  <%= f.text_field :title, value: @post.title(fallback: false, default: nil) %><br />
   ...
 
   <%= f.submit %>
@@ -32,7 +32,7 @@ class FallbacksDisabledFormBuilder < ActionView::Helpers::FormBuilder
   %w[text_field text_area].each do |field_name|
     define_method field_name do |attribute, options={}|
       if @object.translated_attribute_names.include?(attribute)
-        super(attribute, options.merge(value: @object.send(attribute, fallback: false)))
+        super(attribute, options.merge(value: @object.send(attribute, fallback: false, default: nil)))
       else
         super(attribute, options)
       end
