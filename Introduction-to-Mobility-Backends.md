@@ -68,13 +68,19 @@ class MyBackend
     # ...
   end
 
+  def each_locale
+    # iterate through each locale, yielding the locale
+  end
+
   setup do |attributes, options|
     # Do something with attributes and options in context of model class.
   end
 end
 ```
 
-The `read` and `write` methods were mentioned earlier. `configure` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model; this makes it an ideal place to add any methods or do any other setup stuff that needs to be done for translations to work.
+The `read` and `write` methods were mentioned earlier. `configure` is a method which can optionally be used to normalize configuration options for the backend when it is initialized. `each_locale` is a method which yields each available locale, used to generate [Enumerable](http://ruby-doc.org/core-2.4.1/Enumerable.html) methods on the backend.
+
+What is really important though is the `setup` method, which takes a set of attributes and options, which correspond to the attributes and options passed into `translates` on the model. The block is executed in the context of the model class, so everything that happens in this `setup` block will happen on the model; this makes it an ideal place to add any methods or do any other setup stuff that needs to be done for translations to work.
 
 The ActiveRecord KeyValue backend, for example, has this code in its `setup` block:
 
@@ -102,15 +108,15 @@ This creates a polymorphic association for translations on the model class, usin
 With this setup in place, the `read` and `write` methods are very simple:
 
 ```ruby
-def read(locale, **_)
-  translation_for(locale).value
+def read(locale, options = {})
+  translation_for(locale, options).value
 end
 ```
 
 ... where `translation_for` is a private method that fetches a translation from associated translations defined above in the `setup` block:
 
 ```ruby
-def translation_for(locale)
+def translation_for(locale, _)
   translation = translations.find { |t| t.key == attribute && t.locale == locale.to_s }
   translation ||= translations.build(locale: locale, key: attribute)
   translation
@@ -121,4 +127,16 @@ def translations
 end
 ```
 
-That may seem a bit tricky, but it is very tightly encapsulated so that it can be seen all in one place. Other backends have their own ways of handling translation, but each one follows this same pattern, so although the code may be difficult to parse at first glance, once you see the pattern it becomes easier to understand Mobility as a whole, and what it is trying to do.
+(`translation_for` accepts options for use in the Cache plugin. Without the cache enabled, it simply discards them.)
+
+The backend also defines an `each_locale` method, which iterates through each translation and yields it if its key matches the backend attribute:
+
+```ruby
+def each_locale
+  translations.each { |t| yield(t.locale.to_sym) if t.key == attribute }
+end
+```
+
+`each_locale` is important since it allows us to build enumerable methods like `find` and `select` on the backend.
+
+This all may seem a bit tricky, but it is very tightly encapsulated so that it can be seen all in one class. Other backends have their own ways of handling translation, but each one follows this same pattern, so although the code may be difficult to parse at first glance, once you see the pattern it becomes easier to understand Mobility as a whole, and what it is trying to do.
