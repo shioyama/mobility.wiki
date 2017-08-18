@@ -3,7 +3,7 @@ In Mobility, a "backend" is a class that encapsulates all the logic dealing with
 Using Mobility Backends
 -----------------------
 
-You initialize a backend by passing it a model, an attribute, and a set of options, and the backend can then be used to read and write translations of that attribute on the model. The first time you read or write to a translated attribute on a model, Mobility instantiates a backend this way and then uses it to get and set translations ([here](https://github.com/shioyama/mobility/blob/4286a4fa84ba5fe2723245f1191650d8ee21dfda/lib/mobility/attributes.rb#L197) is where that actually happens).
+You initialize a backend by passing it a model, an attribute, and a set of options, and the backend can then be used to read and write translations of that attribute on the model. The first time you read or write to a translated attribute on a model, Mobility instantiates a backend this way and then uses it to get and set translations ([here](https://github.com/shioyama/mobility/blob/6996464708c9cabdb7615025b464769c762ef451/lib/mobility/attributes.rb#L177) is where that actually happens).
 
 Let's make that a bit more concrete. If you setup a model using the default `KeyValue` backend, like this:
 
