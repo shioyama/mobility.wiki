@@ -9,7 +9,7 @@ Let's make that a bit more concrete. If you setup a model using the default `Key
 
 ```ruby
 class Post < ApplicationRecord
-  include Mobility
+  extend Mobility
   translates :title,   type: :string
   translates :content, type: :text
 end
