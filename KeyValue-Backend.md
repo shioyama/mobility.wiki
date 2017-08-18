@@ -39,7 +39,7 @@ To understand how this works, suppose we have a model `Post`:
 
 ```ruby
 class Post < ApplicationRecord
-  include Mobility
+  extend Mobility
   translates :title,   backend: :key_value, type: :string
   translates :content, backend: :key_value, type: :text
 end
