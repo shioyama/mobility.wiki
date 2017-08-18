@@ -21,7 +21,7 @@ Using the backend is then as simple as setting your default backend to `:jsonb` 
 
 ```ruby
 class Post < ApplicationRecord
-  include Mobility
+  extend Mobility
   translates :title, :content
 end
 ```
