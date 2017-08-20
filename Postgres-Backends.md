@@ -1,6 +1,10 @@
 There are two PostgreSQL-specific backends: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (Jsonb can store more complex types, but we don't generally need them for translations). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
 
-To use either of these backends, you will need to first add a column on your model for the translated attribute. There is no Mobility generator for this since the normal migration generator works fine. So to add translated attributes `title` and `content` to a model `Post`, you would use:
+To use either of these backends, you will need to first add a column on your model for the translated attribute.
+
+## Rails/ActiveRecord
+
+There is no Mobility generator for this since the normal migration generator works fine. So to add translated attributes `title` and `content` to a model `Post`, you would use:
 
 ```ruby
 rails generate migration AddTitleAndContentToPosts title:jsonb content:jsonb
@@ -54,3 +58,7 @@ class Post < ApplicationRecord
   default_scope { i18n }
 end
 ```
+
+## Sequel
+
+Mostly the same as above, except that there are no generators. Also, note that for Sequel *you need to explicitly enable the [pg_json](http://sequel.jeremyevans.net/rdoc-plugins/files/lib/sequel/extensions/pg_json_rb.html) or [pg_hstore](http://sequel.jeremyevans.net/rdoc-plugins/files/lib/sequel/extensions/pg_hstore_rb.html) extensions before you can use jsonb/hstore columns. If `DB` is your database instance, you can do this with: `DB.extension :pg_json` or `DB.extension :pg_hstore`.
