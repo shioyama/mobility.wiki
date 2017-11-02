@@ -56,3 +56,13 @@ You can use the builder in your form with `builder: FallbacksDisabledFormBuilder
 ```
 
 For more on form builders, see the [rails docs](http://api.rubyonrails.org/classes/ActionView/Helpers/FormHelper.html#method-i-form_for-label-Customized+form+builders).
+
+## SimpleForm
+
+SimpleForm will not use textarea form fields for text-valued translated attributes. To get around this, use SipleForm's `as` argument:
+
+```ruby
+= f.input :content, as: :text
+```
+
+See also: https://github.com/shioyama/mobility/issues/109
