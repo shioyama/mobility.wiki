@@ -59,7 +59,7 @@ For more on form builders, see the [rails docs](http://api.rubyonrails.org/class
 
 ## SimpleForm
 
-SimpleForm will not use textarea form fields for text-valued translated attributes. To get around this, use SipleForm's `as` argument:
+By default, SimpleForm will not use textarea form fields for text-valued translated attributes. To get around this, use SipleForm's `as` argument to specify the attribute's type:
 
 ```ruby
 = f.input :content, as: :text
