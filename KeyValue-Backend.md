@@ -171,3 +171,17 @@ WHERE "title_text_translations"."value" = $2  [["translatable_type", "Post"], ["
 ```
 
 You can see here that we now have *two* joins, one to match only posts whose title is "foo", the other one to join (with an `OUTER JOIN`) *all* columns on `mobility_text_translations`. Once you have eager-loaded results this way, you should not see any extra queries when later fetching `post.title` (or whatever the translated attribute name is).
+
+If instead you were using a `string`-valued attribute, this would be the query:
+
+```ruby
+Post.i18n.where(title: "foo").eager_load(:string_translations)
+```
+
+Or, if you have both string *and* text translations:
+
+```
+Post.i18n.where(title: "foo").eager_load(:string_translations, :text_translations)
+```
+
+(Note that if you try to eager-load one of these associations but you do not actually have any translated attributes of the corresponding type, you will get an error from ActiveRecord.)
