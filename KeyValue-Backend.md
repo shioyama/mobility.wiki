@@ -122,11 +122,11 @@ This is the resulting SQL:
 ```sql
 SELECT "posts".* FROM "posts"
 INNER JOIN "mobility_text_translations" "title_text_translations"
-  ON "title_text_translations"."key" = 'title
+ON "title_text_translations"."key" = 'title
   AND "title_text_translations"."locale" = 'en'
   AND "title_text_translations"."translatable_type" = 'Post'
   AND "title_text_translations"."translatable_id" = "posts"."id"
-WHERE "title_text_translations"."value" = 'foo'
+  WHERE "title_text_translations"."value" = 'foo'
 ```
 
 As you can see, Mobility executes an `INNER JOIN` on a set of columns on `mobility_text_translations` (since this attribute is of type "text"), two of which match the Model name (`'Post'`) and id `"posts"."id"`, and the others matching the current locale (`"en"`) and attribute name (`"title"`), and finally with the where condition matching the attribute value (`"title_text_translations"."value" = 'foo'`).
