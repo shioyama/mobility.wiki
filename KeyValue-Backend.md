@@ -122,7 +122,7 @@ This is the resulting SQL:
 ```sql
 SELECT "posts".* FROM "posts"
 INNER JOIN "mobility_text_translations" "title_text_translations"
-ON "title_text_translations"."key" = 'title'
+  ON "title_text_translations"."key" = 'title'
   AND "title_text_translations"."locale" = 'en'
   AND "title_text_translations"."translatable_type" = 'Post'
   AND "title_text_translations"."translatable_id" = "posts"."id"
