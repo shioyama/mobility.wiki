@@ -133,12 +133,14 @@ As you can see, Mobility executes an `INNER JOIN` on a set of columns on `mobili
 
 The key trick here is the alias of `"mobility_text_translations"` to `"title_text_translations"`. This is required because if we query on *multiple* translated (key-value) attributes, we need to manage these joins and query conditions *separately*. So if you query on a few different translated attributes, you may end up with a some complex-looking SQL in your logs.
 
-In general, this SQL should not be an issue. However, one thing to keep in mind is that by default, the results returned by `Post.i18n.where(title: "foo")` **will not be eager loaded**. This has nothing really to do with the query structure, but instead results from the polymorphic associations described above.
+## Eager Loading
+
+In general, the SQL above should not be an issue. However, one thing to keep in mind is that by default, the results returned by `Post.i18n.where(title: "foo")` (or any query on `Post` actually) **will not eager load the translations**. This has nothing really to do with the query structure, but instead results from the polymorphic associations described above.
 
 If you want to eagerly load results (to avoid "N+1" queries when e.g. listing a set of query results), you can overcome this problem by explicitly eager loading the associations you will need. For example, if you are querying for text-valued key-value attributes, you can tack `eager_load(:text_translations)` onto your query, like this:
 
 ```ruby
-Post.i18n.where(title: "foo").eager_looad(:text_translations)
+Post.i18n.where(title: "foo").eager_load(:text_translations)
 ```
 
 This will result in a query which selects all the columns you need from the polymorphic `text_translations` association, like this:
