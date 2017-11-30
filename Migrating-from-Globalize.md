@@ -23,7 +23,7 @@ Edit `config/initializers/mobility.rb` and change the default backend to table a
 end
 ```
 
-Extend Mobility from Application record (or just the classes that are using translates)
+Extend Mobility from Application record (or just the classes that are using `translates`):
 
 ``` diff
  class ApplicationRecord < ActiveRecord::Base
