@@ -46,6 +46,26 @@ If you were using fallbacks, also turn them on in mobility:
 end
 ```
 
+# Dirty Tracking
+
+Mobility supports tracking changed (translated) attributes like Globalize. To enable this, enable the `dirty` option in your mobility initializer.
+
+```diff
+ Mobility.configure do |config|
+   config.default_backend = :table
+   config.accessor_method = :translates
+   config.query_method    = :i18n
++  config.default_options[:dirty] = true
+end
+```
+
+Note that there is a subtle difference in how Mobility handles dirty attributes. In Globalize, a change to the `title` attribute in any locale will be tracked as a change to `title`. Mobility does things differently: changes to an attribute in a given locale will be tracked with a suffix containing the locale, so that you can see changes to multiple locales at once.
+
+```ruby
+post.changed
+["title_en", "title_ja"]
+```
+
 # globalize-accessors
 
 Mobility supports having locale specific accessors (e.g., `title_en` or `title_ja`) like the globalize-accessors gem does. To use this, turn it on in your mobility initializer.
