@@ -12,5 +12,6 @@ One of the main points of confusion is about the whole concept of a "backend", w
   - [[Postgres Backends]]
 - Other topics
   - [[Using Mobility with Forms]]
+  - [[Migrating from Globalize]]
 
 There is also a [[Roadmap]] setting out what is planned for future versions of Mobility.
