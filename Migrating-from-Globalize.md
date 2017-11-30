@@ -86,7 +86,7 @@ end
 
 Also be sure to remove any `globalize_accessors` from your models. Locale accessors can be customized per model using the `locale_accessors` option to `translates`.
 
-# Adding Migrations
+# Migrations
 
 Mobility does not have migration helper methods like `Post.create_translation_table!` to create new translation tables for translated models. Instead, there are rails generators for this.
 
