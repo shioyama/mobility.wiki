@@ -92,6 +92,22 @@ If you have a model `Post` and want to add translations for attributes `title` (
 rails generate mobility:translations post title:string content:text
 ```
 
+# Querying
+
+Mobility supports querying on translated attributes like Globalize. However, unlike Globalize, this is not enabled by default. To query on translated attributes, you need to use the `i18n` scope (the name of this scope is configurable using the `query_method` configuration option):
+
+```ruby
+Post.i18n.where(title: "foo")
+```
+
+Although it is not recommended, you can make this query scope enabled by default using a `default_scope`, like this, in your model class:
+
+```ruby
+default_scope { i18n }
+```
+
+To enable it by default for all models, put this default scope in `ApplicationRecord`.
+
 # Gem Integrations
 
 - FriendlyId: [friendly_id-mobility](https://github.com/shioyama/friendly_id-mobility)
