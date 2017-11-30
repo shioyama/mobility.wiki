@@ -61,3 +61,18 @@ end
 ```
 
 Also be sure to remove any `globalize_accessors` from your models.
+
+# Adding Migrations
+
+Mobility does not have migration helper methods like `Post.create_translation_table!` to create new translation tables for translated models. Instead, there are rails generators for this.
+
+If you have a model `Post` and want to add translations for attributes `title` (string) and `content` (text), you would do this with:
+
+```ruby
+rails generate mobility:translations post title:string content:text
+```
+
+
+# More info
+
+See the [Table Backend](https://github.com/shioyama/mobility/wiki/Table-Backend) section of the wiki.
