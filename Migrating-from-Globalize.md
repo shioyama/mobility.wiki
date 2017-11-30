@@ -106,7 +106,13 @@ Although it is not recommended, you can make this query scope enabled by default
 default_scope { i18n }
 ```
 
-To enable it by default for all models, put this default scope in `ApplicationRecord`.
+Then you can query on translated attributes like with Globalize, without any extra scope:
+
+```ruby
+Post.where(title: "foo")
+```
+
+To enable the `i18n` by default on all models, put the default scope above in `ApplicationRecord`.
 
 # Gem Integrations
 
