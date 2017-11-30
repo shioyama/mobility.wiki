@@ -92,6 +92,9 @@ If you have a model `Post` and want to add translations for attributes `title` (
 rails generate mobility:translations post title:string content:text
 ```
 
+# Using Mobility with Other Gems
+
+- FriendlyId: [friendly_id-mobility](https://github.com/shioyama/friendly_id-mobility)
 
 # More info
 
