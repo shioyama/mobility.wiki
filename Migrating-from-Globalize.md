@@ -102,6 +102,8 @@ Mobility supports querying on translated attributes like Globalize. However, unl
 
 ```ruby
 Post.i18n.where(title: "foo")
+Post.i18n.find_by(title: "foo")
+Post.i18n.find_by_title("foo")
 ```
 
 Although it is not recommended, you can make this query scope enabled by default using a `default_scope`, like this, in your model class:
@@ -114,6 +116,8 @@ Then you can query on translated attributes like with Globalize, without any ext
 
 ```ruby
 Post.where(title: "foo")
+Post.find_by(title: "foo")
+Post.find_by_title("foo")
 ```
 
 To enable the `i18n` by default on all models, put the default scope above in `ApplicationRecord`.
