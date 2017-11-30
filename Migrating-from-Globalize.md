@@ -84,7 +84,7 @@ Mobility supports having locale specific accessors (e.g., `title_en` or `title_j
 end
 ```
 
-Also be sure to remove any `globalize_accessors` from your models.
+Also be sure to remove any `globalize_accessors` from your models. Locale accessors can be customized per model using the `locale_accessors` option to `translates`.
 
 # Adding Migrations
 
