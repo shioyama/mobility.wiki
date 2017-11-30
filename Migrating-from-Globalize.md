@@ -94,7 +94,7 @@ rails generate mobility:translations post title:string content:text
 
 # Querying
 
-Mobility supports querying on translated attributes like Globalize. However, unlike Globalize, this is not enabled by default. To query on translated attributes, you need to use the `i18n` scope (the name of this scope is configurable using the `query_method` configuration option):
+Mobility supports querying on translated attributes like Globalize. However, unlike Globalize, this is not enabled by default. To query on translated attributes, you need to use the `i18n` scope (the name of this scope can be customized using the `query_method` configuration option):
 
 ```ruby
 Post.i18n.where(title: "foo")
