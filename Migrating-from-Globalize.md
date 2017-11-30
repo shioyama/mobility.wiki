@@ -9,9 +9,9 @@ Change your Gemfile to remove globalize and add mobility
 +gem 'mobility'
 ```
 
-Run `rails generate mobility:install`.
+Run `rails generate mobility:install` to create the initializer.
 
-Edit `config/initializers/mobility.rb` and change the default backend to table and turn on dirty tracking.
+Edit `config/initializers/mobility.rb` and change the default backend to table and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does.)
 
 ``` diff
  Mobility.configure do |config|
@@ -48,7 +48,7 @@ end
 
 # Dirty Tracking
 
-Mobility supports tracking changed (translated) attributes like Globalize. To enable this, enable the `dirty` option in your mobility initializer.
+Mobility supports tracking changed (translated) attributes like Globalize. To enable this, enable the `dirty` option in your mobility initializer (as mentioned above).
 
 ```diff
  Mobility.configure do |config|
