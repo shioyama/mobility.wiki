@@ -46,6 +46,8 @@ If you were using fallbacks, also turn them on in mobility:
 end
 ```
 
+Note that fallbacks (like all options) can be customized for each model, by passing the `fallbacks` option to `translates`. The `default_options` above just sets the default in case none is specified in the model.
+
 # Dirty Tracking
 
 Mobility supports tracking changed (translated) attributes like Globalize. To enable this, enable the `dirty` option in your mobility initializer (as mentioned above).
@@ -59,12 +61,14 @@ Mobility supports tracking changed (translated) attributes like Globalize. To en
 end
 ```
 
-Note that there is a subtle difference in how Mobility handles dirty attributes. In Globalize, a change to the `title` attribute in any locale will be tracked as a change to `title`. Mobility does things differently: changes to an attribute in a given locale will be tracked with a suffix containing the locale, so that you can see changes to multiple locales at once.
+There is a subtle difference in how Mobility handles dirty attributes. In Globalize, a change to the `title` attribute in any locale will be tracked as a change to `title`. Mobility does things differently: changes to an attribute in a given locale will be tracked with a suffix containing the locale, so that you can see changes to multiple locales at once.
 
 ```ruby
 post.changed
 ["title_en", "title_ja"]
 ```
+
+Again, like fallbacks, you can enable or disable dirty tracking on each model if you like by passing the `dirty` option to `translates`.
 
 # globalize-accessors
 
