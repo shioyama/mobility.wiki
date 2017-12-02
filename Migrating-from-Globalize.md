@@ -97,7 +97,7 @@ Also be sure to remove any `globalize_accessors` from your models. Locale access
 
 ```ruby
 class Post < ApplicationRecord
-  translates :title, locale_accessors: [:en, :fr, :de] # overrides any default set in `default_options`
+  translates :title, locale_accessors: [:en, :fr, :de] # overrides default
 end
 ```
 
