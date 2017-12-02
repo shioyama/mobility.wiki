@@ -8,6 +8,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 - [ ] Full support for Rails 4.2
 - [X] Support Rails 5.2
 - [X] Support Sequel 5
+- [ ] Querying with fallbacks ([issue](https://github.com/shioyama/mobility/issues/51))
 - [ ] Performance testing
 - [ ] Support for Hanami as alternative framework
 - [ ] Adding Mobility support to other projects
