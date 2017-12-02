@@ -122,6 +122,8 @@ Post.find_by_title("foo")
 
 To enable the `i18n` by default on all models, put the default scope above in `ApplicationRecord`.
 
+Note that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51).
+
 # Gem Integrations
 
 - FriendlyId: [friendly_id-mobility](https://github.com/shioyama/friendly_id-mobility)
