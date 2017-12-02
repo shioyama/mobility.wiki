@@ -93,6 +93,8 @@ Then turn on the `locale_accessors` plugin in your mobility initializer:
 end
 ```
 
+This will define locale accessor methods for all locales in `I18n.available_locales`.
+
 Also be sure to remove any `globalize_accessors` from your models. Locale accessors can be customized per model using the `locale_accessors` option to `translates`.
 
 ```ruby
