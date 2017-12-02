@@ -72,7 +72,16 @@ Again, like fallbacks, you can enable or disable dirty tracking on each model if
 
 # globalize-accessors
 
-Mobility supports having locale specific accessors (e.g., `title_en` or `title_ja`) like the globalize-accessors gem does. To use this, turn it on in your mobility initializer.
+Mobility supports having locale specific accessors (e.g., `title_en` or `title_ja`) like the globalize-accessors gem does.
+
+To use this, first remove globalize-accessors from your Gemfile
+
+
+``` diff
+-gem 'globalize-accessors'
+```
+
+Then turn on the `locale_accessors` plugin in your mobility initializer:
 
 ``` diff
  Mobility.configure do |config|
@@ -85,6 +94,12 @@ end
 ```
 
 Also be sure to remove any `globalize_accessors` from your models. Locale accessors can be customized per model using the `locale_accessors` option to `translates`.
+
+```ruby
+class Post < ApplicationRecord
+  translates :title, locale_accessors: [:en, :fr, :de] # overrides any default set in `default_options`
+end
+```
 
 # Migrations
 
