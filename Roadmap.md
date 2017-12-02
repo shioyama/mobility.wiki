@@ -6,12 +6,14 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 - [ ] Add casting plugin (to cast string columns as other types, etc)
 - [ ] Demo app to demonstrate how to use Mobility
 - [ ] Full support for Rails 4.2
+- [X] Support Rails 5.2
+- [X] Support Sequel 5
 - [ ] Performance testing
 - [ ] Support for Hanami as alternative framework
 - [ ] Adding Mobility support to other projects
   - [ ] Spree
   - [ ] Solidus
   - ...
-- [ ] Design API for Mobility extensions
+- [X] Design API for Mobility plugins
   - [ ] Extension to use machine translation (google translate, etc.) as fallback
   - ...
