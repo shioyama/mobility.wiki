@@ -4,6 +4,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 - [X] Resolve deprecation warnings in Rails 5.1
 - [X] Support Sequel version >= 4.46.0, < 5.0
 - [ ] Add casting plugin (to cast string columns as other types, etc)
+- [ ] Migrating from untranslated to translated + writing to untranslated column
 - [ ] Demo app to demonstrate how to use Mobility
 - [ ] Full support for Rails 4.2
 - [X] Support Rails 5.2
