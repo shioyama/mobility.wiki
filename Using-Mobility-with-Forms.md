@@ -1,5 +1,56 @@
 A common use case involves translating content using a form (in Rails). Here we look at some issues with this use case and ways to solve them.
 
+## Translations as Form Fields
+
+To show translations of a given attribute as separate fields in a form, you will first need to enable the LocaleAccessors plugin on the attribute:
+
+```ruby
+class Post < ApplicationRecord
+  extend Mobility
+  translates :title, locale_accessors: true
+end
+```
+
+Assuming you have set `I18n.available_locales`, you can then create a form like this:
+
+```ruby
+<%= form_for @post do |f| %>
+  <% I18n.available_locales.each do |locale| %>
+    <div>
+      <% name = "title_#{Mobility.normalize_locale(locale)}" %>
+      <%= f.label name %>
+      <%= f.text_field name %>
+    </div>
+  <% end %>
+
+  <%= f.submit %>
+<% end %>
+```
+
+`Mobility.normalize_locale` transforms locales like `:pt-BR` into the form-friendly `pt_br`, so they can be appended to the attribute name to get `title_pt_br`.
+
+In your controller, you will need to permit these translated attributes otherwise they will not get updated. You can do this like this:
+
+```
+class PostsController < ApplicationController
+  def update
+    # ...
+    @post.update(permitted_params)
+    # ...
+  end
+
+  # ...
+
+  private
+
+  def permitted_params
+    params.require(:post).permit(I18n.available_locales.map { |l|
+      :"title_#{Mobility.normalize_locale(l)}"
+    })
+  end
+end
+````
+
 ## Fallbacks / Default
 
 If you define fallbacks or a default value on your model, you will see the fallback locale value or default value of an attribute in the form if the value in the current locale is not available. Submitting the form will then save this fallback or default value, which is not generally what you would want. (See [this issue](https://github.com/shioyama/mobility/issues/40) for reference).
