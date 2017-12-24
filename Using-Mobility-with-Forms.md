@@ -95,7 +95,7 @@ end
 You can use the builder in your form with `builder: FallbacksDisabledFormBuilder`, like this:
 
 ```ruby
-<%= form_for @post, builder: FormBuilderWithFallbacksDisabled do |f| %>
+<%= form_for @post, builder: FallbacksDisabledFormBuilder do |f| %>
 
   ...
   <%= f.label :title %>:
