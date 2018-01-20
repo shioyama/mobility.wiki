@@ -11,7 +11,7 @@ Change your Gemfile to remove globalize and add mobility
 
 Run `rails generate mobility:install` to create the initializer.
 
-Edit `config/initializers/mobility.rb` and change the default backend to table and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does.)
+Edit `config/initializers/mobility.rb` and change the default backend to table and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does.) Although not required, it is also recommended to enable <a href="#locale-accessors">locale accessors</a> for use with the dirty plugin, and set `I18n.available_locales`:
 
 ``` diff
  Mobility.configure do |config|
@@ -20,6 +20,7 @@ Edit `config/initializers/mobility.rb` and change the default backend to table a
    config.accessor_method = :translates
    config.query_method    = :i18n
 +  config.default_options[:dirty] = true
++  config.default_options[:locale_accessors] = true # recommended
 end
 ```
 
@@ -70,7 +71,7 @@ post.changed
 
 Again, like fallbacks, you can enable or disable dirty tracking on each model if you like by passing the `dirty` option to `translates`.
 
-# globalize-accessors
+# <a name="locale-accessors"></a>globalize-accessors
 
 Mobility supports having locale specific accessors (e.g., `title_en` or `title_ja`) like the globalize-accessors gem does.
 
