@@ -11,7 +11,9 @@ Change your Gemfile to remove globalize and add mobility
 
 Run `rails generate mobility:install` to create the initializer.
 
-Edit `config/initializers/mobility.rb` and change the default backend to `table` and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does.) Although not required, it is also recommended to enable <a href="#locale-accessors">locale accessors</a> for use with the dirty plugin, and set `I18n.available_locales`:
+Edit `config/initializers/mobility.rb` and change the default backend to `table` and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does. See [the wiki page on the Table backend](https://github.com/shioyama/mobility/wiki/Table-Backend) for details.)
+
+Although not required, it is also recommended to enable <a href="#locale-accessors">locale accessors</a> for use with the dirty plugin, and set `I18n.available_locales`.
 
 ``` diff
  Mobility.configure do |config|
