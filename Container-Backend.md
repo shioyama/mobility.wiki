@@ -1,0 +1,1 @@
+The container backend is a new backend currently available only on the master branch, which stores all translations for a model on a single column, defaulting to the `translations` column.
