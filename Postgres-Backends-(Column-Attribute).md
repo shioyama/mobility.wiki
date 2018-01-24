@@ -6,7 +6,7 @@ To use either of these backends, you will need to first add a column on your mod
 
 There is no Mobility generator for this since the normal migration generator works fine. So to add translated attributes `title` and `content` to a model `Post`, you would use:
 
-```ruby
+```
 rails generate migration AddTitleAndContentToPosts title:jsonb content:jsonb
 ```
 
