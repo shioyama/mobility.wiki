@@ -79,7 +79,7 @@ DB.extension :pg_hstore
 
 for hstore. If you do not do this, you will get errors of the form: `The AND operator requires at least 1 argument`.
 
-## Caveats
+## <a name="caveats"></a> Caveats
 
 ### Querying and storing non-string translated attributes on a jsonb column
 
