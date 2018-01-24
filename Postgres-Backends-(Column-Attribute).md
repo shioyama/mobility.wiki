@@ -1,4 +1,4 @@
-There are two PostgreSQL-specific backends which use columns to store translations for a single attribute: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
+There are two PostgreSQL-specific backends which use a single column to store translations for a translated attribute: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
 
 To use either of these backends, you will need to first add a column on your model for the translated attribute.
 
