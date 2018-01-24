@@ -1,8 +1,10 @@
-There are two PostgreSQL-specific backends which use a single column to store translations for a translated attribute: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
+There are two PostgreSQL-specific backends which use a single column to store translations for a translated attribute: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface, see caveats below). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
+
+## Setup
 
 To use either of these backends, you will need to first add a column on your model for the translated attribute.
 
-## Rails/ActiveRecord
+### Rails/ActiveRecord
 
 There is no Mobility generator for this since the normal migration generator works fine. So to add translated attributes `title` and `content` to a model `Post`, you would use:
 
@@ -59,7 +61,7 @@ class Post < ApplicationRecord
 end
 ```
 
-## Sequel
+### Sequel
 
 Mostly the same as above, except that there are no generators. Also, note that for Sequel **you need to explicitly enable the [pg_json](http://sequel.jeremyevans.net/rdoc-plugins/files/lib/sequel/extensions/pg_json_rb.html) or [pg_hstore](http://sequel.jeremyevans.net/rdoc-plugins/files/lib/sequel/extensions/pg_hstore_rb.html) extensions before you can use jsonb/hstore columns**.
 
@@ -76,3 +78,45 @@ DB.extension :pg_hstore
 ```
 
 for hstore. If you do not do this, you will get errors of the form: `The AND operator requires at least 1 argument`.
+
+## Caveats
+
+### Querying and storing non-string translated attributes on a jsonb column
+
+Mobility allows you to translate any data type on a jsonb column. Thus it is possible to, say, store and translate arrays of data:
+
+```ruby
+post.title = { a: "b" }
+Mobility.with_locale(:ja) { post.title = { c: "d" } }
+post.save
+post["title"]
+#=> {"en"=>{"a"=>"b"}, "ja"=>{"c"=>"d"}}
+post.title_en
+#=> {"a"=>"b"}
+post.title_ja
+#=> {"c"=>"d"}
+```
+
+You can also querying on hash-valued attributes:
+
+```ruby
+Mobility.locale = :ja
+Post.i18n.find_by(title: { c: "d" }) }
+#=> #<Post id: ..., content: {"en"=>{"a"=>"b"},"ja"=>{"c"=>"d"}} ... >
+```
+
+However, note that the SQL uses the contains operator (`@>`), which will actually match any hash value which contains the one queried for:
+
+```sql
+SELECT "posts".* FROM "posts" WHERE ("posts"."title" @> '{"ja":{"c":"d"}}')
+```
+
+If you had stored the hash `{ c: "d", e: "f" }`, the query would still have matched. This is a limitation/quirk of the approach used for querying.
+
+Also beware of querying on array values, since Mobility will interpret them not as an array but as a set of values to match, e.g.:
+
+```ruby
+Post.i18n.find_by(title: ["foo", "bar"])
+```
+
+will look for posts with a title that is *either* "foo" or "bar", rather than a post with the array-valued title `["foo", "bar"]`. See [this issue](https://github.com/shioyama/mobility/issues/90) for background on this.
