@@ -3,6 +3,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 - [X] Add support for uniqueness validation
 - [X] Resolve deprecation warnings in Rails 5.1
 - [X] Support Sequel version >= 4.46.0, < 5.0
+- [X] Support depth-2 "container" storage of all translations on a single jsonb column
 - [ ] Add casting plugin (to cast string columns as other types, etc)
 - [ ] Migrating from untranslated to translated + writing to untranslated column
 - [ ] Demo app to demonstrate how to use Mobility
