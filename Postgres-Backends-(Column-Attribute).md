@@ -49,7 +49,7 @@ Mobility also provides querying shortcuts (as with other backends), so you can e
 
 ```ruby
 Post.i18n.where(title: "foo").to_sql
-#=> SELECT "posts".* FROM "posts" WHERE ("posts"."title" @> '{"en":"foo"}')
+#=> SELECT "posts".* FROM "posts" WHERE (("posts"."title" -> 'en') = "foo")
 ```
 
 As with other backends, if you would prefer to directly extend the query methods on your model, you can set the default scope to `i18n`:
