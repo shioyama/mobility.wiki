@@ -86,26 +86,18 @@ for hstore. If you do not do this, you will get errors of the form: `The AND ope
 Mobility allows you to translate any data type on a jsonb column. Thus it is possible to, say, store and translate arrays of data:
 
 ```ruby
-post.title = { a: "b" }
-Mobility.with_locale(:ja) { post.title = { c: "d" } }
+post.title = [1, 2, 3]
+Mobility.with_locale(:ja) { post.title = [4, 5, 6] }
 post.save
 post["title"]
-#=> {"en"=>{"a"=>"b"}, "ja"=>{"c"=>"d"}}
+#=> {"en"=>[1,2,3], "ja"=>[4,5,6]}
 post.title_en
-#=> {"a"=>"b"}
+#=> [1, 2, 3]
 post.title_ja
-#=> {"c"=>"d"}
+#=> [4, 5, 6]
 ```
 
-You can also querying on hash-valued attributes:
-
-```ruby
-Mobility.locale = :ja
-Post.i18n.find_by(title: { c: "d" }) }
-#=> #<Post id: ..., content: {"en"=>{"a"=>"b"},"ja"=>{"c"=>"d"}} ... >
-```
-
-Beware of querying on array values, however, since Mobility will interpret them not as an array but as a set of values to match, e.g.:
+Beware however that when querying on arrays of values, Mobility will interpret them not as an array but as a set of values to match, e.g.:
 
 ```ruby
 Post.i18n.find_by(title: ["foo", "bar"])
