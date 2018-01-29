@@ -105,15 +105,7 @@ Post.i18n.find_by(title: { c: "d" }) }
 #=> #<Post id: ..., content: {"en"=>{"a"=>"b"},"ja"=>{"c"=>"d"}} ... >
 ```
 
-However, note that the SQL uses the contains operator (`@>`), which will actually match any hash value which contains the one queried for:
-
-```sql
-SELECT "posts".* FROM "posts" WHERE ("posts"."title" @> '{"ja":{"c":"d"}}')
-```
-
-If you had stored the hash `{ c: "d", e: "f" }`, the query would still have matched. This is a limitation/quirk of the approach used for querying.
-
-Also beware of querying on array values, since Mobility will interpret them not as an array but as a set of values to match, e.g.:
+Beware of querying on array values, however, since Mobility will interpret them not as an array but as a set of values to match, e.g.:
 
 ```ruby
 Post.i18n.find_by(title: ["foo", "bar"])
