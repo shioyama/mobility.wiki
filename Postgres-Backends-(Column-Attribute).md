@@ -81,7 +81,7 @@ for hstore. If you do not do this, you will get errors of the form: `The AND ope
 
 ## <a name="caveats"></a> Caveats
 
-### Querying and storing non-string translated attributes on a jsonb column
+### Querying and storing arrays as translated attributes on a jsonb column
 
 Mobility allows you to translate any data type on a jsonb column. Thus it is possible to, say, store and translate arrays of data:
 
