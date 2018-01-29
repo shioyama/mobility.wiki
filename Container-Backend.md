@@ -48,7 +48,7 @@ Like other backends, you can also query on these translated attributes using the
 
 ```ruby
 Post.i18n.where(title: "foo").to_sql
-#=> SELECT "posts".* FROM "posts" WHERE ("posts"."translations" -> 'en' @> '{"title":"foo"}'
+#=> SELECT "posts".* FROM "posts" WHERE ((("posts"."translations" -> 'en') ->  'title') = "foo")
 ```
 
 ### Sequel
