@@ -146,7 +146,19 @@ Note that Mobility does not currently support querying with fallbacks [like Glob
 
 # Interpolation
 
-Mobility does not currently support interpolation like Globalize does, but this may be added soon. (See [#162](https://github.com/shioyama/mobility/issues/162).)
+Mobility does not support interpolation like Globalize does, but you can get the same effect of code like this (in Globalize):
+
+```ruby
+greeter.greeting(name: 'Chris')
+```
+
+with the slightly more verbose:
+
+```ruby
+I18n.interpolate(greeter.greeting, name: 'Chris')
+```
+
+See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion on this.
 
 # Gem Integrations
 
