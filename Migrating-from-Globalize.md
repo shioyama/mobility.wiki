@@ -144,6 +144,10 @@ To enable the `i18n` by default on all models, put the default scope above in `A
 
 Note that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51). (This is the only issue remaining before Mobility can claim full feature parity with Globalize.)
 
+# Interpolation
+
+Mobility does not currently support interpolation like Globalize does, but this may be added soon. (See [#162](https://github.com/shioyama/mobility/issues/162).)
+
 # Gem Integrations
 
 - FriendlyId: [friendly_id-mobility](https://github.com/shioyama/friendly_id-mobility)
