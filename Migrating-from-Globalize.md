@@ -108,12 +108,14 @@ end
 
 # Associations
 
-The association from model to translations is the same as Globalize, a `has_many` relation named `translations`:
+The association from model to translations is the same as Globalize, a `has_many` relation (by default) named `translations`:
 
 ```ruby
 post = Post.first
 post.translations #=> returns post translations
 ```
+
+(You can actually change the name of the association to something else with the `association_name` option to `translates`.)
 
 However, whereas the inverse association in Globalize is called `globalized_model`, it is called `translated_model` in Mobility:
 
