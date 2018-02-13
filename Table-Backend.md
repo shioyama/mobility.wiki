@@ -32,9 +32,48 @@ end
 
 As can be seen, the translations table has two attribute columns, `title` and `content`, as well as a `locale` column, timestamps, and a reference to the post (`post_id`), as well as some indices to speed up translation retrieval. Note that the index on `post_id` and `locale` is *unique*, since normally you  would never have more than one translation for a given locale on a given record.
 
-## Reading and Writing
+## Associations
 
-(coming soon)
+In order to manage translations on a model, Mobility subclasses the `Mobility::ActiveRecord::ModelTranslation` (or `Mobility::Sequel::ModelTranslation` for Sequel) abstract class and assigns it to a class with a name `Post::Translation` (for a model `Post`). It then defines two associations: a `has_many` association from a model to its translations, and an inverse `belongs_to` association from the translation class back to the model, named `translated_model`.
+
+The result looks something like this:
+
+```ruby
+class Post < ApplicationRecord
+  has_many :translations,
+    class_name:  Post::Translation,
+    foreign_key: :post_id,
+    dependent:   :destroy,
+    autosave:    true,
+    inverse_of:  :translated_model
+  # ...
+end
+```
+
+and
+
+```ruby
+class Post::Translation < ApplicationRecord
+  belongs_to :post,
+    class_name:  Post,
+    foreign_key: :post_id,
+    inverse_of:  :translations,
+    touch: true
+
+  # ...
+end
+```
+
+When you get a value with `post.title`, the backend does roughly the following to get the value:
+
+```ruby
+locale = Mobility.locale
+translation = translations.find { |t| t.locale == locale.to_s }
+translation ||= translations.build(locale: locale)
+translation
+```
+
+So, Mobility looks for a matching translation, and if one does not exist, it builds on with the current locale. This is very similar to how the KeyValue backend fetches translations on a polymorphic association.
 
 ## Querying
 
