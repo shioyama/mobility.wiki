@@ -106,6 +106,24 @@ class Post < ApplicationRecord
 end
 ```
 
+# Associations
+
+The association from model to translations is the same as Globalize, a `has_many` relation named `translations`:
+
+```ruby
+post = Post.first
+post.translations #=> returns post translations
+```
+
+However, whereas the inverse association in Globalize is called `globalized_model`, it is called `translated_model` in Mobility:
+
+```ruby
+translation = post.translations.first
+translation.translated_model          #=> returns the post
+```
+
+This means, among other things, that if you are using fixtures, you'll need to change `globalized_model` everywhere to `translated_model`.
+
 # Migrations
 
 Mobility does not have migration helper methods like `Post.create_translation_table!` to create new translation tables for translated models. Instead, there are rails generators for this.
