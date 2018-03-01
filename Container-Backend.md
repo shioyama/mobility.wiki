@@ -1,4 +1,4 @@
-The container backend is a new backend currently available only on the master branch, which stores all translations for a model on a single column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) for background.
+The container backend is a new backend available as of version 0.4.x, which stores all translations for a model on a single column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) for background.
 
 To use this backends, you will need to first add a column (named `translations`) to each translated model.
 
