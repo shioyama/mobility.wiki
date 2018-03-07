@@ -12,12 +12,23 @@ There is no Mobility generator for this since the normal migration generator wor
 rails generate migration AddTitleAndContentToPosts title:jsonb content:jsonb
 ```
 
-For hstore, just replace "jsonb" with "hstore". Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`) if the column is jsonb, or an empty string (`''`) if the column is hstore**. So for jsonb, it would look like this:
+For hstore, just replace "jsonb" with "hstore". Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`) if the column is jsonb, or an empty string (`''`) if the column is hstore**.
+
+So for jsonb, it would look like this:
 
 ```ruby
 def change
   add_column :posts, :title, :jsonb, default: {}
   add_column :posts, :content, :jsonb, default: {}
+end
+```
+
+If the column were an hstore column, it would look like this:
+
+```ruby
+def change
+  add_column :posts, :title, :hstore, default: ''
+  add_column :posts, :content, :hstore, default:''
 end
 ```
 
