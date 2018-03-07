@@ -10,11 +10,11 @@ To use this backends, you will need to first add a column (named `translations`)
 rails generate migration AddTranslationsToPosts translations:jsonb
 ```
 
-Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty string (`''`)**, so it looks like this:
+Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`)**, so it looks like this:
 
 ```ruby
 def change
-  add_column :posts, :translations, :jsonb, default: ''
+  add_column :posts, :translations, :jsonb, default: {}
 end
 ```
 
