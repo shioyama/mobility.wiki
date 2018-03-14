@@ -1,4 +1,4 @@
-There are two PostgreSQL-specific backends which use a single column to store translations for a translated attribute: Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface, see caveats below). Nonetheless, Jsonb would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
+There are three PostgreSQL-specific backends which use a single column to store translations for a translated attribute: Json (currently available on master branch only), Jsonb and Hstore. Although the storage formats have many differences, the Mobility implementations are very similar, since in general we will be using them to store depth-1 strings (the Jsonb backend also supports storing other data formats such as integers, hashes, etc, with the same interface, see caveats below). Nonetheless, Jsonb (or Json) would be the preferred choice over Hstore unless you have legacy constraints that require Hstore.
 
 ## Setup
 
@@ -12,7 +12,9 @@ There is no Mobility generator for this since the normal migration generator wor
 rails generate migration AddTitleAndContentToPosts title:jsonb content:jsonb
 ```
 
-For hstore, just replace "jsonb" with "hstore". Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`) if the column is jsonb, or an empty string (`''`) if the column is hstore**.
+(For "json", just replace "jsonb" with "json"; for hstore, just replace "jsonb" with "hstore".)
+
+Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`) if the column is json/jsonb, or an empty string (`''`) if the column is hstore**.
 
 So for jsonb, it would look like this:
 
@@ -34,7 +36,7 @@ end
 
 Then run the migration with `rake db:migrate` to add the column(s) to your model table.
 
-Using the backend is then as simple as setting your default backend to `:jsonb` (or `:hstore`), and defining the attributes on the model:
+Using the backend is then as simple as setting your default backend to `:jsonb` (or `:json` or `:hstore`), and defining the attributes on the model:
 
 ```ruby
 class Post < ApplicationRecord
@@ -82,7 +84,7 @@ If `DB` is your database instance, you can do this with:
 DB.extension :pg_json
 ```
 
-for jsonb, or
+for json/jsonb, or
 
 ```ruby
 DB.extension :pg_hstore
@@ -92,9 +94,9 @@ for hstore. If you do not do this, you will get errors of the form: `The AND ope
 
 ## <a name="caveats"></a> Caveats
 
-### Querying array-valued translations on a json column
+### Querying array-valued translations on a jsonb column
 
-Mobility allows you to translate any data type on a jsonb column. Thus it is possible to, say, store and translate arrays of data:
+Mobility allows you to translate any data type on a json or jsonb column. Thus it is possible to, say, store and translate arrays of data:
 
 ```ruby
 post.title = [1, 2, 3]
@@ -115,3 +117,5 @@ Post.i18n.find_by(title: ["foo", "bar"])
 ```
 
 will look for posts with a title that is *either* "foo" or "bar", rather than a post with the array-valued title `["foo", "bar"]`. See [this issue](https://github.com/shioyama/mobility/issues/90) for background on this.
+
+(Querying on non-string data types is not supported for columns with the `json` type.)
