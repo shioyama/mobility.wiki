@@ -77,4 +77,22 @@ So, Mobility looks for a matching translation, and if one does not exist, it bui
 
 ## Querying
 
-(coming soon)
+Queries with the table backend can be somewhat complex since Mobility needs to join any translation tables involved. If we query on the `title` column above, like this:
+
+```ruby
+Post.i18n.find_by(title: "foo")
+```
+
+ActiveRecord (or Sequel) will generate SQL like this:
+
+```sql
+SELECT "posts".* FROM "posts"
+  INNER JOIN "post_translations" ON "post_translations"."post_id" = "posts"."id"
+  AND "post_translations"."locale" = 'en'
+  WHERE "post_translations"."title" = 'foo'
+```
+
+So, we're joining the `post_translations` table on translations whose `post_id` matches the post id, and also on locales matching the current Mobility locale, which in this case is `en`. With the join, we can then query on 
+the `post_translations.title` column.
+
+Although somewhat complex, Table backend queries are not nearly as complex as queries in the (default) KeyValue backend, where we must alias columns and do other tricks. This is the cost of setup: with the Table backend, we need a migration for every translated model (and new migrations whenever we add new translated attributes to an existing translation table). For the KeyValue backend, which in other ways is quite similar, we never need to migrate since everything is stored in one table. You should decide which backend to use based on your needs and (in this case specifically) how complex you imagine your querying needs will be.
