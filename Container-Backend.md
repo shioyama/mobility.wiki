@@ -1,4 +1,4 @@
-The container backend is a new backend available as of version 0.4.x, which stores all translations for a model on a single column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) for background.
+The container backend is a new backend available as of version 0.4.x, which stores all translations for a model on a single json/jsonb column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) for background.
 
 To use this backends, you will need to first add a column (named `translations`) to each translated model.
 
@@ -10,13 +10,15 @@ To use this backends, you will need to first add a column (named `translations`)
 rails generate migration AddTranslationsToPosts translations:jsonb
 ```
 
-Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty json object (`{}`)**, so it looks like this:
+Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty jsonb object (`{}`)**, so it looks like this:
 
 ```ruby
 def change
   add_column :posts, :translations, :jsonb, default: {}
 end
 ```
+
+(As of Mobility 0.5, this column can also alternatively be a `json` column.)
 
 Then run the migration with `rake db:migrate` to add the column to your model table.
 
