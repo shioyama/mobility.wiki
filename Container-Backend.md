@@ -10,6 +10,8 @@ To use this backends, you will need to first add a column (named `translations`)
 rails generate migration AddTranslationsToPosts translations:jsonb
 ```
 
+(As of Mobility 0.5, this column can also alternatively be a `json` column, with mostly the same behavior.)
+
 Once the migration is created, **make sure to change the actual migration to set the default value of the column(s) to an empty jsonb object (`{}`)**, so it looks like this:
 
 ```ruby
@@ -17,8 +19,6 @@ def change
   add_column :posts, :translations, :jsonb, default: {}
 end
 ```
-
-(As of Mobility 0.5, this column can also alternatively be a `json` column.)
 
 Then run the migration with `rake db:migrate` to add the column to your model table.
 
