@@ -162,7 +162,8 @@ Post.find_by_title("foo")
 
 To enable the `i18n` by default on all models, put the default scope above in `ApplicationRecord`.
 
-Note that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51). (This is the only issue remaining before Mobility can claim full feature parity with Globalize.)
+Note that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51). It also does not support ordering on translated attributes (there is an [issue](https://github.com/shioyama/mobility/issues/171) to add support for this).
+ (These are the only issues remaining before Mobility can claim full feature parity with Globalize.)
 
 # Interpolation
 
