@@ -118,4 +118,16 @@ Post.i18n.find_by(title: ["foo", "bar"])
 
 will look for posts with a title that is *either* "foo" or "bar", rather than a post with the array-valued title `["foo", "bar"]`. See [this issue](https://github.com/shioyama/mobility/issues/90) for background on this.
 
+To get around this, wrap the array in another array:
+
+```ruby
+Post.i18n.find_by(title: [["foo", "bar"]])
+```
+
+This will generate the desired query:
+
+```sql
+SELECT "posts".* FROM "posts" WHERE (("posts"."translations" -> 'en') -> 'title') = '["foo","bar"]
+```
+
 (Querying on non-string data types is not supported for columns with the `json` type.)
