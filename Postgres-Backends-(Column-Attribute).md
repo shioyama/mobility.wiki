@@ -54,7 +54,7 @@ post.title
 Mobility.with_locale(:ja) { post.title = "あああ" }
 post.save
 post = Post.first
-post.read_attribute(:title)
+post[:title]
 #=> {"en"=>"foo", "ja"=>"あああ"}
 ```
 
