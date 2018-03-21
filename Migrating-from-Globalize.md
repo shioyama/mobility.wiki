@@ -165,6 +165,21 @@ To enable the `i18n` by default on all models, put the default scope above in `A
 Note that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51). It also does not support ordering on translated attributes (there is an [issue](https://github.com/shioyama/mobility/issues/171) to add support for this).
  These are the only issues remaining before Mobility can claim full feature parity with Globalize.
 
+# Uniqueness Validation
+
+Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize, however unlike Globalize it does not use monkey-patching. This however means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
+
+```ruby
+class Post < ApplicationRecord
+  extend Mobility
+  translates :title
+
+  validates :title, uniqueness: true
+end
+```
+
+Also, uniqueness validation in Mobility does not currently support case-sensitivity. If you try to validate with case sensitivity enabled Mobility will issue a warning, and case sensitive validation will be used.
+
 # Interpolation
 
 Mobility does not support interpolation like Globalize does, but you can get the same effect of code like this (in Globalize):
