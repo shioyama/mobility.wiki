@@ -167,7 +167,7 @@ Note that Mobility does not currently support querying with fallbacks [like Glob
 
 # Uniqueness Validation
 
-Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize, however unlike Globalize it does not use monkey-patching. This however means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
+Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize, however unlike Globalize it does not use monkey-patching. This means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
 
 ```ruby
 class Post < ApplicationRecord
