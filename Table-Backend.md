@@ -32,6 +32,14 @@ end
 
 As can be seen, the translations table has two attribute columns, `title` and `content`, as well as a `locale` column, timestamps, and a reference to the post (`post_id`), as well as some indices to speed up translation retrieval. Note that the index on `post_id` and `locale` is *unique*, since normally you  would never have more than one translation for a given locale on a given record.
 
+If you think you will be searching on a translated attribute, you can pass `index` after the type specification for the column when generating translations and Mobility will add an index for the column, like this:
+
+```ruby
+rails generate mobility:translations post title:string:index content:text:index
+```
+
+This will generate an index on the translation table "title" and "content" columns.
+
 ## Associations
 
 In order to manage translations on a model, Mobility subclasses the `Mobility::ActiveRecord::ModelTranslation` (or `Mobility::Sequel::ModelTranslation` for Sequel) abstract class and assigns it to a class with a name `Post::Translation` (for a model `Post`). It then defines two associations: a `has_many` association from a model to its translations, and an inverse `belongs_to` association from the translation class back to the model, named `translated_model`.
