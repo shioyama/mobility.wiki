@@ -29,4 +29,4 @@ class CreatePostTitleAndContentTranslationsForMobilityColumnBackend < ActiveReco
 end
 ```
 
-(Note that if you want indexes for these columns, just pass e.g. `title:string:index` to the generator and indexes will be added for `title_en`, `title_fr` and `title_ja`.)
+If you want indexes for these columns (recommended), just pass e.g. `title:string:index` to the generator and indexes will be added for `title_en`, `title_fr` and `title_ja`.
