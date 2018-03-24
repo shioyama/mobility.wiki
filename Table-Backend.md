@@ -40,6 +40,8 @@ rails generate mobility:translations post title:string:index content:text:index
 
 This will generate an index on the translation table "title" and "content" columns.
 
+Also, note that if you later need to add new columns to an existing translations table, you can re-run the generator with the new attribute names and Mobility will create an appropriate migration to add missing columns (leaving already-defined columns as-is).
+
 ## Associations
 
 In order to manage translations on a model, Mobility subclasses the `Mobility::ActiveRecord::ModelTranslation` (or `Mobility::Sequel::ModelTranslation` for Sequel) abstract class and assigns it to a class with a name `Post::Translation` (for a model `Post`). It then defines two associations: a `has_many` association from a model to its translations, and an inverse `belongs_to` association from the translation class back to the model, named `translated_model`.
