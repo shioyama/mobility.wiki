@@ -1,4 +1,4 @@
-The container backend is a new backend available as of version 0.4.x, which stores all translations for a model on a single json/jsonb column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) for background.
+The container backend is a new backend available as of version 0.4.x, which stores all translations for a model on a single json/jsonb column, defaulting to the `translations` column. See [this PR](https://github.com/shioyama/mobility/pull/157) and [this blog post](https://dejimata.com/2018/3/20/jsonify-your-ruby-translations) for background.
 
 To use this backends, you will need to first add a column (named `translations`) to each translated model.
 
