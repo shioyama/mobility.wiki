@@ -26,7 +26,18 @@ Although not required, it is also recommended to enable <a href="#locale-accesso
 end
 ```
 
-Extend Mobility from `ApplicationRecord` (or just from the classes that call `translates`):
+Extend Mobility from every model which you plan to translate before calling `translates`, e.g.:
+
+
+``` diff
+ class Post < ApplicationRecord
++  extend Mobility
+   translates :title, :content
+   # ...
+ end
+```
+
+Alternatively, you can just extend Mobility from `ApplicationRecord` (but extending each model separately is preferred):
 
 ``` diff
  class ApplicationRecord < ActiveRecord::Base
