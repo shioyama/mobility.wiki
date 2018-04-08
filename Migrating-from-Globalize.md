@@ -90,7 +90,6 @@ Mobility supports having locale specific accessors (e.g., `title_en` or `title_j
 
 To use this, first remove globalize-accessors from your Gemfile
 
-
 ``` diff
 -gem 'globalize-accessors'
 ```
@@ -206,6 +205,26 @@ I18n.interpolate(greeter.greeting, name: 'Chris')
 ```
 
 See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion on this.
+
+# Translation Locale is a String, not a Symbol
+
+If you have any code which currently compares the value of a translation locale, like this (from RefineryCMS):
+
+```ruby
+def translated_to_default_locale?
+  persisted? && translations.any? { |t| t.locale == Refinery::I18n.default_frontend_locale}
+end
+```
+
+... you will need to change it to convert the translation locale to a symbol, like this:
+
+```ruby
+def translated_to_default_locale?
+  persisted? && translations.any? { |t| t.locale.to_sym == Refinery::I18n.default_frontend_locale}
+end
+```
+
+This is because unlike Globalize, Mobility does not override the `locale` method on the translation class to convert the value to a symbol.
 
 # Gem Integrations
 
