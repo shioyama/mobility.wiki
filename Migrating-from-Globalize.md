@@ -208,7 +208,7 @@ See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion 
 
 # Translation Locale is a String, not a Symbol
 
-If you have any code which currently compares the value of a translation locale, like this (from RefineryCMS):
+If you have any code which currently compares the value of a translation locale, like this (from [RefineryCMS](https://github.com/refinery/refinerycms)):
 
 ```ruby
 def translated_to_default_locale?
