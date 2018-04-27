@@ -36,7 +36,7 @@ end
 
 Then run the migration with `rake db:migrate` to add the column(s) to your model table.
 
-(You may want to consider using a column with a prefix and/or suffix added to the attribute name, which may resolve compatibility issues with gems such as SimpleForm (see [#91](https://github.com/shioyama/mobility/issues/91) for an example). In this case, simply replace the attributes (`title` and `content` above) with the prefixed/suffixed name, e.g. `title_i18n` and `content_i18n` for a suffix of `_i18n`, and use the `column_prefix` and/or `column_suffix` options described below.)
+You may want to consider using a column with a prefix and/or suffix added to the attribute name, which may resolve compatibility issues with gems such as SimpleForm (see [#91](https://github.com/shioyama/mobility/issues/91) for an example). In this case, simply replace the attributes (`title` and `content` above) with the prefixed/suffixed name, e.g. `title_i18n` and `content_i18n` for a suffix of `_i18n`, and use the `column_prefix` and/or `column_suffix` options described below.
 
 Using the backend is then as simple as setting your default backend to `:jsonb` (or `:json` or `:hstore`), and defining the attributes on the model:
 
