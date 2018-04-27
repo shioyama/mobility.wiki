@@ -36,12 +36,23 @@ end
 
 Then run the migration with `rake db:migrate` to add the column(s) to your model table.
 
+(You may want to consider using a column with a prefix and/or suffix added to the attribute name, which may resolve compatibility issues with gems such as SimpleForm (see [#91](https://github.com/shioyama/mobility/issues/91) for an example). In this case, simply replace the attributes (`title` and `content` above) with the prefixed/suffixed name, e.g. `title_i18n` and `content_i18n` for a suffix of `_i18n`, and use the `column_prefix` and/or `column_suffix` options described below.)
+
 Using the backend is then as simple as setting your default backend to `:jsonb` (or `:json` or `:hstore`), and defining the attributes on the model:
 
 ```ruby
 class Post < ApplicationRecord
   extend Mobility
   translates :title, :content
+end
+```
+
+To add a prefix/suffix to the attribute name when generating the column name (as described earlier), use the `column_prefix`/`column_suffix` options:
+
+```ruby
+class Post < ApplicationRecord
+  extend Mobility
+  translates :title, :content, column_suffix: `_i18n`
 end
 ```
 
@@ -56,6 +67,8 @@ post.save
 post = Post.first
 post[:title]
 #=> {"en"=>"foo", "ja"=>"あああ"}
+# Or if you used a suffix:
+# post[:title_i18n]
 ```
 
 Mobility also provides querying shortcuts (as with other backends), so you can easily query by translated attribute using the `i18n` scope (or `i18n` dataset for Sequel users):
