@@ -208,7 +208,7 @@ See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion 
 
 # Blank Translations
 
-A quirk in Globalize is that if you save a model, even with no translated attributes set, you will save a translation in the current locale, which can be a problem (see globalize/globalize#328). Mobility does not do this. If you save a translated model and no translated attributes are present, no translation will be created in any locale.
+A quirk in Globalize is that if you save a model, even with no translated attributes set, you will save a translation in the current locale, which can be a problem (see [globalize/globalize#328](https://github.com/globalize/globalize/pull/328)). Mobility does not do this. If you save a translated model and no translated attributes are present, no translation will be created in any locale.
 
 This actually also applies to updating. If a model has a translated attribute, and you set that attribute to a blank value (blank string or nil) and save, and no other translated attributes are present in that locale, *the translation record will be destroyed*. Mobility strives to keep your database in a state where models only have translation records if at least one attribute in the given locale is present.
 
