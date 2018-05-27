@@ -206,16 +206,6 @@ I18n.interpolate(greeter.greeting, name: 'Chris')
 
 See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion on this.
 
-# Blank Translations
-
-A quirk in Globalize is that if you save a model, even with no translated attributes set, you will save a translation in the current locale, which can be a problem (see [globalize/globalize#328](https://github.com/globalize/globalize/pull/328)). Mobility does not do this. If you save a translated model and no translated attributes are present, no translation will be created in any locale.
-
-This actually also applies to updating. If a model has a translated attribute, and you set that attribute to a blank value (blank string or nil) and save, and no other translated attributes are present in that locale, *the translation record will be destroyed*. Mobility strives to keep your database in a state where models only have translation records if at least one attribute in the given locale is present.
-
-This is a **good thing**, but to make it really work correctly Mobility has to do some very careful work when querying. For reference, when you query for `Post.where(title: nil)` (where `title` is translated), Globalize will use an `INNER JOIN` which will only return posts that have a matching joined translation in the current locale. If a post has no translation in this locale, we consider the `title` value to be `nil`, so we *should* return a post with a missing English translation, but an INNER join will miss this post and incorrectly return no results. Since Globalize always creates a blank translation in the current locale, this kind of works some of the time, but not reliably.
-
-Mobility does this better. Instead of always usign an INNER join, Mobility uses either an `INNER` or `OUTER` join depending on what you are querying for, which is the correct approach. So if you call `Post.i18n.where(title: "foo")`, Mobility will use an INNER join like Globalize. But if you call `Post.i18n.where(title: nil)`, Mobility will use an `OUTER` join to correctly return posts which have no translation in this locale. For more details see the API docs.
-
 # Translation Locale is a String, not a Symbol
 
 If you have any code which currently compares the value of a translation locale, like this (from [RefineryCMS](https://github.com/refinery/refinerycms)):
@@ -235,6 +225,15 @@ end
 ```
 
 This is because unlike Globalize, Mobility does not override the `locale` method on the translation class to convert the value to a symbol.
+# Blank Translations
+
+A quirk in Globalize is that if you save a model, even with no translated attributes set, you will save a translation in the current locale, which can be a problem (see [globalize/globalize#328](https://github.com/globalize/globalize/pull/328)). Mobility does not do this. If you save a translated model and no translated attributes are present, no translation will be created in any locale.
+
+This actually also applies to updating. If a model has a translated attribute, and you set that attribute to a blank value (blank string or nil) and save, and no other translated attributes are present in that locale, *the translation record will be destroyed*. Mobility strives to keep your database in a state where models only have translation records if at least one attribute in the given locale is present.
+
+This is a **good thing**, but to make it really work correctly Mobility has to do some very careful work when querying. For reference, when you query for `Post.where(title: nil)` (where `title` is translated), Globalize will use an `INNER JOIN` which will only return posts that have a matching joined translation in the current locale. If a post has no translation in this locale, we consider the `title` value to be `nil`, so we *should* return a post with a missing English translation, but an INNER join will miss this post and incorrectly return no results. Since Globalize always creates a blank translation in the current locale, this kind of works some of the time, but not reliably.
+
+Mobility does this better. Instead of always usign an INNER join, Mobility uses either an `INNER` or `OUTER` join depending on what you are querying for, which is the correct approach. So if you call `Post.i18n.where(title: "foo")`, Mobility will use an INNER join like Globalize. But if you call `Post.i18n.where(title: nil)`, Mobility will use an `OUTER` join to correctly return posts which have no translation in this locale. For more details see the API docs.
 
 # Gem Integrations
 
