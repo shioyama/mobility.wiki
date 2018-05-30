@@ -191,8 +191,6 @@ class Post < ApplicationRecord
 end
 ```
 
-Also, uniqueness validation in Mobility does not currently support case-sensitivity. If you try to validate with case sensitivity enabled Mobility will issue a warning, and case sensitive validation will be used.
-
 # Interpolation
 
 Mobility does not support interpolation like Globalize does, but you can get the same effect of code like this (in Globalize):
