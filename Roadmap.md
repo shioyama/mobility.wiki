@@ -5,7 +5,7 @@ Here's a roadmap of stuff I'd like to do on Mobility:
 - [X] Support Sequel version >= 4.46.0, < 5.0
 - [X] Support depth-2 "container" storage of all translations on a single jsonb column
 - [X] Column prefix/suffix options for hash-based backends (jsonb, hstore, etc)
-- [ ] Query with Arel nodes (this is a big one)
+- [X] Query with Arel nodes (this is a big one)
 - [ ] Migrating from untranslated to translated + writing to untranslated column
 - [ ] Demo app to demonstrate how to use Mobility
 - [X] Support Rails 5.2
