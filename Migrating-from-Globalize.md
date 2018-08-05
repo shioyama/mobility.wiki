@@ -178,6 +178,25 @@ Rather than always use an INNER join, Mobility instead uses either INNER or OUTE
 
 Note also that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51). It also does not support ordering on translated attributes (there is an [issue](https://github.com/shioyama/mobility/issues/171) to add support for this), although this one can be easily worked around by specifying the column on the translations table explicitly (`Post.i18n.where(title: 'foo').order("post_translations_#{Mobility.normalized_locale}.title")` for versions 0.7 and greater, or `Post.i18n.where(title: 'foo').order('post_translations.title')` for earlier versions).
 
+For more complex querying, you can also pass a block to `i18n` and use arel nodes in the block:
+
+```ruby
+Post.i18n do
+  title.matches("foo").and(content.matches("bar"))
+end
+```
+
+which generates:
+
+```sql
+SELECT "posts".* FROM "posts"
+  ...
+WHERE "Post_title_en_string_translations"."value" ILIKE 'foo'
+  AND "Post_content_en_text_translations"."value" ILIKE 'bar'
+```
+
+See the [readme section on querying](https://github.com/shioyama/mobility#querying) for more details.
+
 # Uniqueness Validation
 
 Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize, however unlike Globalize it does not use monkey-patching. This means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
