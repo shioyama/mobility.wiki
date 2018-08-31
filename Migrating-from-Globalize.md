@@ -228,6 +228,10 @@ I18n.interpolate(greeter.greeting, name: 'Chris')
 
 See [#162](https://github.com/shioyama/mobility/issues/162) for more discussion on this.
 
+# Serialization
+
+Serialization of translated attributes is not currently supported, but may be in the future. See [#144](https://github.com/shioyama/mobility/issues/144).
+
 # Translation Locale is a String, not a Symbol
 
 If you have any code which currently compares the value of a translation locale, like this (from [RefineryCMS](https://github.com/refinery/refinerycms)):
