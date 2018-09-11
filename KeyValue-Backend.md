@@ -157,7 +157,7 @@ SELECT "posts".* FROM "posts"
   AND "Post_title_en_text_translations"."value" = 'bar'
 ```
 
-Since we have two joins here, one for each locale, the result will correctly distinguish between records matching each locale separately.
+Since we have two joins here, one for each locale, the result will correctly distinguish between records matching each locale separately. (The Table backend uses a similar trick when joining its translation table(s).)
 
 ## Eager Loading
 
