@@ -176,9 +176,7 @@ There are some subtle differences in how Mobility creates queries on translated 
 
 Rather than always use an INNER join, Mobility instead uses either INNER or OUTER depending on what you are querying for. So if you query for only `nil` translated values, it will use an OUTER JOIN to ensure that records without translations in a given local will be correctly matched.
 
-Note also that Mobility does not currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51).
-
-If you want to order your results on translated attributes (`order(:foo)` where `foo` is translated), please point your Gemfile to the `master` branch. This was added in [#261](https://github.com/shioyama/mobility/pull/261) but has not yet been released.
+As of 0.8.0, like Globalize, Mobility supports ordering query results on translated attributes (`order(:foo)` where `foo` is translated). (This works for any backend.) Mobility does not, however, currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51).
 
 For more complex querying, you can also pass a block to `i18n` and use arel nodes in the block:
 
