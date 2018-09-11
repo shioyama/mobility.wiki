@@ -207,7 +207,7 @@ SELECT "posts".* FROM "posts"
   ON "post_translations_ja"."post_id" = "posts"."id" AND "post_translations_ja"."locale" = 'ja'
   INNER JOIN "post_translations" "post_translations_en" 
   ON "post_translations_en"."post_id" = "posts"."id" AND "post_translations_en"."locale" = 'en'
-  WHERE "post_translations_ja"."subtitle" = 'foo' AND "post_translations_en"."subtitle" = 'bar'
+  WHERE "post_translations_ja"."title" = 'foo' AND "post_translations_en"."title" = 'bar'
 ```
 
 This type of query is not possible in Globalize since the translation table is joined only once (not once per locale), so you cannot distinguish between joins on different locales.
