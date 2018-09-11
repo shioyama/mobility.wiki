@@ -157,6 +157,8 @@ SELECT "posts".* FROM "posts"
   AND "Post_title_en_text_translations"."value" = 'bar'
 ```
 
+Since we have two joins here, one for each locale, the result will correctly distinguish between records matching each locale separately.
+
 ## Eager Loading
 
 In general, the SQL above should not be an issue. However, one thing to keep in mind is that by default, the results returned by `Post.i18n.where(title: "foo")` (or any query on `Post` actually) **will not eager load the translations**. This has nothing really to do with the query structure, but instead results from the polymorphic associations described above.
