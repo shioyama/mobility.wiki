@@ -97,12 +97,31 @@ ActiveRecord (or Sequel) will generate SQL like this:
 
 ```sql
 SELECT "posts".* FROM "posts"
-  INNER JOIN "post_translations" ON "post_translations"."post_id" = "posts"."id"
-  AND "post_translations"."locale" = 'en'
-  WHERE "post_translations"."title" = 'foo'
+  INNER JOIN "post_translations" "post_translations_en"
+  ON "post_translations_en"."post_id" = "posts"."id" AND "post_translations_en"."locale" = 'en'
+  WHERE "post_translations_en"."title" = 'foo'
 ```
 
 So, we're joining the `post_translations` table on translations whose `post_id` matches the post id, and also on locales matching the current Mobility locale, which in this case is `en`. With the join, we can then query on 
 the `post_translations.title` column.
+
+Notice that the join here is aliased to `post_translations_en`, since we are querying in the English locale. This is important and different from how other translation gems (i.e. Globalize) handle joining translations. By aliasing to a name which includes the locale, Mobility makes it possible to perform complex queries on multiple locales at once, like this:
+
+```ruby
+Post.i18n.where(title: "foo", locale: :ja).where(title: "bar", locale: :en)
+```
+
+This is querying for posts whose title is "foo" in Japanese and "bar" in English. This becomes:
+
+```sql
+SELECT "posts".* FROM "posts"
+  INNER JOIN "post_translations" "post_translations_ja"
+  ON "post_translations_ja"."post_id" = "posts"."id" AND "post_translations_ja"."locale" = 'ja'
+  INNER JOIN "post_translations" "post_translations_en" 
+  ON "post_translations_en"."post_id" = "posts"."id" AND "post_translations_en"."locale" = 'en'
+  WHERE "post_translations_ja"."title" = 'foo' AND "post_translations_en"."title" = 'bar'
+```
+
+This can be very useful if, for example, you need to narrow down a search to only match translations from one value in one locale to another value in another locale.
 
 Although somewhat complex, Table backend queries are not nearly as complex as queries in the (default) KeyValue backend, where we must alias columns and do other tricks. This is the cost of setup: with the Table backend, we need a migration for every translated model (and new migrations whenever we add new translated attributes to an existing translation table). For the KeyValue backend, which in other ways is quite similar, we never need to migrate since everything is stored in one table. You should decide which backend to use based on your needs and (in this case specifically) how complex you imagine your querying needs will be.
