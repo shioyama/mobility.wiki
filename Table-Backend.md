@@ -26,7 +26,6 @@ create_table "post_translations", force: :cascade do |t|
   t.datetime "updated_at", null: false
   t.index ["locale"], name: "index_post_translations_on_locale"
   t.index ["post_id", "locale"], name: "index_post_translations_on_post_id_and_locale", unique: true
-  t.index ["post_id"], name: "index_post_translations_on_post_id"
 end
 ```
 
