@@ -121,17 +121,41 @@ This is the resulting SQL:
 
 ```sql
 SELECT "posts".* FROM "posts"
-INNER JOIN "mobility_text_translations" "title_text_translations"
-  ON "title_text_translations"."key" = 'title'
-  AND "title_text_translations"."locale" = 'en'
-  AND "title_text_translations"."translatable_type" = 'Post'
-  AND "title_text_translations"."translatable_id" = "posts"."id"
-WHERE "title_text_translations"."value" = 'foo'
+  INNER JOIN "mobility_text_translations" "Post_title_en_text_translations"
+  ON "Post_title_en_text_translations"."key" = 'title'
+  AND "Post_title_en_text_translations"."locale" = 'en'
+  AND "Post_title_en_text_translations"."translatable_type" = 'Post'
+  AND "Post_title_en_text_translations"."translatable_id" = "posts"."id"
+  WHERE "Post_title_en_text_translations"."value" = 'foo'
 ```
 
 As you can see, Mobility executes an `INNER JOIN` on a set of columns on `mobility_text_translations` (since this attribute is of type "text"), two of which match the Model name (`'Post'`) and id `"posts"."id"`, and the others matching the current locale (`"en"`) and attribute name (`"title"`), and finally with the where condition matching the attribute value (`"title_text_translations"."value" = 'foo'`).
 
-The key trick here is the alias of `"mobility_text_translations"` to `"title_text_translations"`. This is required because if we query on *multiple* translated (key-value) attributes, we need to manage these joins and query conditions *separately*. So if you query on a few different translated attributes, you may end up with a some complex-looking SQL in your logs.
+The key trick here is the alias of `"mobility_text_translations"` to `"Post_title_en_text_translations"`. This is required because if we query on *multiple* translated (key-value) attributes, we need to manage these joins and query conditions *separately*. So if you query on a few different translated attributes, you may end up with a some complex-looking SQL in your logs.
+
+The presence of `en` and the class name `Post` in the alias is important for distinguishing between different translated models joining translations in different locales at once. So, for example, you can query for posts whose title is `foo` in Japanese but `bar` in English like this:
+
+```ruby
+Post.i18n.where(title: "foo", locale: :ja).where(title: "bar", locale: :en)
+```
+
+and this will generate the SQL:
+
+```sql
+SELECT "posts".* FROM "posts"
+  INNER JOIN "mobility_text_translations" "Post_title_ja_text_translations"
+  ON "Post_title_ja_text_translations"."key" = 'title'
+  AND "Post_title_ja_text_translations"."locale" = 'ja'
+  AND "Post_title_ja_text_translations"."translatable_type" = 'Post'
+  AND "Post_title_ja_text_translations"."translatable_id" = "posts"."id"
+  INNER JOIN "mobility_text_translations" "Post_title_en_text_translations"
+  ON "Post_title_en_text_translations"."key" = 'title'
+  AND "Post_title_en_text_translations"."locale" = 'en'
+  AND "Post_title_en_text_translations"."translatable_type" = 'Post'
+  AND "Post_title_en_text_translations"."translatable_id" = "posts"."id"
+  WHERE "Post_title_ja_text_translations"."value" = 'foo'
+  AND "Post_title_en_text_translations"."value" = 'bar'
+```
 
 ## Eager Loading
 
