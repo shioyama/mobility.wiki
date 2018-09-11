@@ -188,12 +188,12 @@ LEFT OUTER JOIN "mobility_text_translations" "text_translations_posts"
   ON "text_translations_posts"."translatable_id" = "posts"."id"
   AND "text_translations_posts"."key" = 'title'
   AND "text_translations_posts"."translatable_type" = $1
-INNER JOIN "mobility_text_translations" "title_text_translations"
-  ON "title_text_translations"."key" = 'title'
-  AND "title_text_translations"."locale" = 'en'
-  AND "title_text_translations"."translatable_type" = 'Post'
-  AND "title_text_translations"."translatable_id" = "posts"."id"
-WHERE "title_text_translations"."value" = $2  [["translatable_type", "Post"], ["value", "foo"]]
+INNER JOIN "mobility_text_translations" "Post_title_en_text_translations"
+  ON "Post_title_en_text_translations"."key" = 'title'
+  AND "Post_title_en_text_translations"."locale" = 'en'
+  AND "Post_title_en_text_translations"."translatable_type" = 'Post'
+  AND "Post_title_en_text_translations"."translatable_id" = "posts"."id"
+WHERE "Post_title_en_text_translations"."value" = $2  [["translatable_type", "Post"], ["value", "foo"]]
 ```
 
 You can see here that we now have *two* joins, one to match only posts whose title is "foo", the other one to join (with an `OUTER JOIN`) *all* columns on `mobility_text_translations`. Once you have eager-loaded results this way, you should not see any extra queries when later fetching `post.title` (or whatever the translated attribute name is).
