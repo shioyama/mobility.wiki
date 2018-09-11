@@ -172,11 +172,51 @@ Post.find_by_title("foo")
 
 To enable the `i18n` by default on all models, put the default scope above in `ApplicationRecord`.
 
+## Joining Translations
+
 There are some subtle differences in how Mobility creates queries on translated attributes. When JOINing translations, Globalize uses an INNER JOIN for performance reasons (see [this issue](https://github.com/globalize/globalize/pull/336)). However, if you query for a `nil` translation (`Post.find_by_title(nil)`), you will only get a result if the model has a blank translation, not if it has *no* translation. This can be problematic since you cannot be sure you will have translations in every locale (and no translation should be treated as a blank translation). See the [note on blank translations below](#blank-translations).
 
 Rather than always use an INNER join, Mobility instead uses either INNER or OUTER depending on what you are querying for. So if you query for only `nil` translated values, it will use an OUTER JOIN to ensure that records without translations in a given local will be correctly matched.
 
+Another difference is that when joining translations, Mobility aliases the join with a suffix including the locale you are joining on. So your join on a query like this:
+
+```ruby
+Post.i18n.where(title: "foo")
+```
+
+will look like this:
+
+```sql
+SELECT "posts".* FROM "posts"
+  INNER JOIN "post_translations" "post_translations_en"
+  ON "post_translations_en"."post_id" = "posts"."id" AND "post_translations_en"."locale" = 'en'
+  WHERE "post_translations_en"."title" = 'foo'
+```
+
+The alias `post_translations_en` here is used to allow for more complex queries on multiple locales at once, like this:
+
+```ruby
+Post.i18n.where(title: "foo", locale: :ja).where(title: "bar", locale: :en)
+```
+
+This is querying for posts whose title is "foo" in Japanese and "bar" in English. This becomes:
+
+```sql
+SELECT "posts".* FROM "posts"
+  INNER JOIN "post_translations" "post_translations_ja"
+  ON "post_translations_ja"."post_id" = "posts"."id" AND "post_translations_ja"."locale" = 'ja'
+  INNER JOIN "post_translations" "post_translations_en" 
+  ON "post_translations_en"."post_id" = "posts"."id" AND "post_translations_en"."locale" = 'en'
+  WHERE "post_translations_ja"."subtitle" = 'foo' AND "post_translations_en"."subtitle" = 'bar'
+```
+
+This type of query is not possible in Globalize since the translation table is joined only once (not once per locale), so you cannot distinguish between joins on different locales.
+
+## Querying with Order, Fallbacks
+
 As of 0.8.0, like Globalize, Mobility supports ordering query results on translated attributes (`order(:foo)` where `foo` is translated). (This works for any backend.) Mobility does not, however, currently support querying with fallbacks [like Globalize does](https://github.com/globalize/globalize/pull/300), although this is [in the roadmap](https://github.com/shioyama/mobility/issues/51).
+
+## Querying with Block Format (Arel)
 
 For more complex querying, you can also pass a block to `i18n` and use arel nodes in the block:
 
