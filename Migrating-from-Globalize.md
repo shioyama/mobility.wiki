@@ -301,6 +301,7 @@ This is a **good thing**, and Mobility can do it this way because it correctly q
 # Gem Integrations
 
 - FriendlyId: [friendly_id-mobility](https://github.com/shioyama/friendly_id-mobility)
+- Ransack: [mobility-ransack](https://github.com/shioyama/mobility-ransack)
 
 # More info
 
