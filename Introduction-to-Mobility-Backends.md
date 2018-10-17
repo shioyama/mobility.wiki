@@ -155,7 +155,7 @@ def build_node(attr, locale)
 end
 ```
 
-Here, `aliased_table` resolves to either `mobility_string_translations` or `mobility_text_translations`, depending on the attribute was defined with `type: :string` or `type: :text`. It is then aliased to a name which includes the model class, attribute name and locale, like `Post_title_en_string_translations`. An arel node is created for the `value` column on this aliased table.
+Here, `class_name.arel_table` resolves to either `mobility_string_translations` or `mobility_text_translations`, depending on the attribute was defined with `type: :string` or `type: :text`. It is then aliased to a name which includes the model class, attribute name and locale, like `Post_title_en_string_translations`. An arel node is created for the `value` column on this aliased table.
 
 In addition to `build_node`, if the backend needs to apply any additional scope to the relation, this can be done by defining a class method `apply_scope`. Two backends, the KeyValue and Table backends, use this hook in order to join translation tables, which cannot be done from within the arel node returned by `build_node`.
 
