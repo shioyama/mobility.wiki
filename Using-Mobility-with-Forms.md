@@ -31,7 +31,7 @@ Assuming you have set `I18n.available_locales`, you can then create a form like 
 
 In your controller, you will need to permit these translated attributes otherwise they will not get updated. You can do this like this:
 
-```
+```ruby
 class PostsController < ApplicationController
   def update
     # ...
