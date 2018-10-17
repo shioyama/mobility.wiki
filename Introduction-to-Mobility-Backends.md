@@ -140,3 +140,25 @@ end
 `each_locale` is important since it allows us to build enumerable methods like `find` and `select` on the backend.
 
 This all may seem a bit tricky, but it is very tightly encapsulated so that it can be seen all in one class. Other backends have their own ways of handling translation, but each one follows this same pattern, so although the code may be difficult to parse at first glance, once you see the pattern it becomes easier to understand Mobility as a whole, and what it is trying to do.
+
+Querying
+--------
+
+In addition to the `setup` block and `read` and `write` methods, backends for ActiveRecord and Sequel models can also support querying on translated attributes. To do this in an ActiveRecord backend, you simply define a class method on the backend called `build_node` which takes an attribute name and locale, and returns an Arel node.
+
+Here is the `build_node` method on the KeyValue backend, for example:
+
+```ruby
+def build_node(attr, locale)
+  aliased_table = class_name.arel_table.alias(table_alias(attr, locale))
+  Arel::Attribute.new(aliased_table, :value, locale, self, attribute_name: attr.to_sym)
+end
+```
+
+Here, `aliased_table` resolves to either `mobility_string_translations` or `mobility_text_translations`, depending on the attribute was defined with `type: :string` or `type: :text`. It is then aliased to a name which includes the model class, attribute name and locale, like `Post_title_en_string_translations`. An arel node is created for the `value` column on this aliased table.
+
+In addition to `build_node`, if the backend needs to apply any additional scope to the relation, this can be done by defining a class method `apply_scope`. Two backends, the KeyValue and Table backends, use this hook in order to join translation tables, which cannot be done from within the arel node returned by `build_node`.
+
+The actual code for `apply_scope` in these backends is somewhat complex since it uses the [visitor pattern](https://en.wikipedia.org/wiki/Visitor_pattern) to carefully determine which type of join to use (`INNER` or `OUTER`), but the basic idea is simple: the method takes a relation, an Arel predicate, a locale and an optional `invert` option and returns a modified relation (in the cases mentioned, a relation with tables joined).
+
+For Sequel, mostly the same is true except the names of these methods are `build_op` and `prepare_dataset`, respectively.
