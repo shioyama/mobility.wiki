@@ -93,7 +93,7 @@ setup do |attributes, options|
 
   has_many association_name, ->{ where key: attributes },
     as: :translatable,
-    class_name: translations_class,
+    class_name: translations_class.name,
     dependent:  :destroy,
     inverse_of: :translatable,
     autosave:   true
