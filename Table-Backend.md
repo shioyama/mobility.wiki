@@ -21,7 +21,7 @@ create_table "post_translations", force: :cascade do |t|
   t.string   "title"
   t.text     "content"
   t.string   "locale",     null: false
-  t.integer  "post_id",    null: false
+  t.bigint   "post_id",    null: false
   t.datetime "created_at", null: false
   t.datetime "updated_at", null: false
   t.index ["locale"], name: "index_post_translations_on_locale"
