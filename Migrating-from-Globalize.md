@@ -9,7 +9,7 @@ Change your Gemfile to remove globalize and add mobility
 +gem 'mobility'
 ```
 
-Run `rails generate mobility:install` to create the initializer.
+Run `rails generate mobility:install --without_tables` to create the initializer (without migration files to create shared translation tables for the default KeyValue backend, which you will not need).
 
 Edit `config/initializers/mobility.rb` and change the default backend to `table` and turn on dirty tracking. ("Table" is the name of the backend where translations are stored in another table, equivalent to what Globalize does. See [the wiki page on the Table backend](https://github.com/shioyama/mobility/wiki/Table-Backend) for details.)
 
