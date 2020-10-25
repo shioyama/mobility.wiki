@@ -4,7 +4,40 @@ This page documents changes (mostly in configuration) between the latest 0.8 rel
 
 If you just want to update to 1.0 from an earlier version, update your `Mobility.configure` code to look like the one [in the new initializer template](https://github.com/shioyama/mobility/blob/970175e2ff53ac0d38383812a851c436d1f4194d/lib/rails/generators/mobility/templates/initializer.rb#L1).
 
-## What changed
+Previously, inside the `Mobility.configure` block, you would call various configuration methods on the `config`. Instead, you now call `config.plugins` and in a block explicitly declare each plugin you want to use, along with any default (this replaces the `default_options` hash).
+
+So suppose you had a configuration like this (in 0.8.x):
+
+```ruby
+Mobility.configure do |config|
+  config.default_backend = :key_value
+  config.accessor_method = :translates
+  config.query_method = :i18n
+  config.default_options[:fallbacks] = true
+  config.default_options[:type] = :text
+end
+```
+
+It's important to realize here that `default_options` mixes plugin defaults and backend defaults. In 1.0, these are now _separated_, so you must pass any options related to the backend to the `backend` option in your declared plugins.
+
+_Also_, Mobility previously quietly enabled the `cache` and `presence` plugins even if you did not explicitly ask for them. To get the same behaviour, you will need to specify them explicitly now.
+
+So with that in mind, this configuration would be rewritten as follows:
+
+```ruby
+Mobility.configure do |config|
+  config.plugins do
+    backend :key_value, type: :text    # default_options[:type] is a backend option, so it must be passed to the `backend` plugin
+    active_record                      # You must now explicitly ask for ActiveRecord (or Sequel)
+    query                              # i18n is the default scope
+    fallbacks
+    cache                              # previously implicit
+    presence                           # previously implicit
+  end
+end
+```
+
+## Details of what changed
 
 ### Configuration
 
