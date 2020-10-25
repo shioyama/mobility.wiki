@@ -22,6 +22,8 @@ It's important to realize here that `default_options` mixes plugin defaults and 
 
 _Also_, Mobility previously quietly enabled the `cache` and `presence` plugins even if you did not explicitly ask for them. To get the same behaviour, you will need to specify them explicitly now.
 
+In addition, Mobility v1.0 now breaks down many things that were previously combined. So when you enable the `backend` plugin, it only adds hooks and a `mobility_backends` method returning a hash of backends. To actually get reader and writer methods, you need to also include the `reader` and `writer` plugins. To also get methods returning the backend for a particular attribute (`title_backend` for the `title` backend), you need to also include the `backend_reader` plugin.
+
 Finally, `accessor_method` is no longer supported (and you probably never used it, so safe to ignore).
 
 So with that in mind, this configuration would be rewritten as follows:
