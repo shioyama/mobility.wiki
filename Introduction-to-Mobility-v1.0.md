@@ -1,6 +1,12 @@
 This page documents changes (mostly in configuration) between the latest 0.8 release and 1.0.
 
-## Configuration
+## TL;DR
+
+If you just want to update to 1.0 from an earlier version, update your `Mobility.configure` code to look like the one [in the new initializer template](https://github.com/shioyama/mobility/blob/970175e2ff53ac0d38383812a851c436d1f4194d/lib/rails/generators/mobility/templates/initializer.rb#L1).
+
+## What changed
+
+### Configuration
 
 Previously, Mobility had a `Mobility::Configuration` class with settings such as `default_backend`, `accessor_method` and `query_method`. These were global settings which could be accessed from any backend or plugin.
 
@@ -31,7 +37,7 @@ end
 
 Plugins can have dependencies and those dependencies will be resolved inside the `plugins` block.
 
-## ORM plugin must be explicitly enabled
+### ORM plugin must be explicitly enabled
 
 In the same spirit of making things more explicit, Mobility no longer inspects constants to figure out which ORM you're using; instead, you just declare the `active_record` or `sequel` plugin:
 
