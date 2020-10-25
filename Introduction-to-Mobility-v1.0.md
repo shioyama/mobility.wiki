@@ -30,7 +30,13 @@ So with that in mind, this configuration would be rewritten as follows:
 Mobility.configure do |config|
   config.plugins do
     backend :key_value, type: :text    # default_options[:type] is a backend option, so it must be passed to the `backend` plugin
-    active_record                      # You must now explicitly ask for ActiveRecord (or Sequel)
+
+    reader                             # Explicitly declare readers,
+    writer                             # writers, and
+    backend_reader                     # backend reader (post.title_backend, etc).
+
+    active_record                      # You must now also explicitly ask for ActiveRecord (or Sequel)
+
     query                              # i18n is the default scope
     fallbacks
     cache                              # previously implicit
