@@ -56,7 +56,7 @@ Mobility.configure do |config|
   # ...
 ```
 
-the `config` here is not a "Configuration" but an instance of `Mobility::Pluggable`, with some methods to declare and customize plugins. You call `config.plugins` to declare plugins, with optional default settings.
+the `config` here is not a "Configuration" but an instance of `Mobility::Translations` (previously `Mobility::Attributes`), with some methods to declare and customize plugins. You call `config.plugins` to declare plugins, with optional default settings.
 
 Here is how we would set the default backend to `:key_value` and enable fallbacks and dirty tracking:
 
