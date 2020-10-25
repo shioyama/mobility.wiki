@@ -22,6 +22,8 @@ It's important to realize here that `default_options` mixes plugin defaults and 
 
 _Also_, Mobility previously quietly enabled the `cache` and `presence` plugins even if you did not explicitly ask for them. To get the same behaviour, you will need to specify them explicitly now.
 
+Finally, `accessor_method` is no longer supported (and you probably never used it, so safe to ignore).
+
 So with that in mind, this configuration would be rewritten as follows:
 
 ```ruby
