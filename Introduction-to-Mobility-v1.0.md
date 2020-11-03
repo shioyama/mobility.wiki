@@ -29,8 +29,8 @@ Finally, `accessor_method` is no longer supported (and you probably never used i
 So with that in mind, this configuration would be rewritten as follows:
 
 ```ruby
-Mobility.configure do |config|
-  config.plugins do
+Mobility.configure do
+  plugins do
     backend :key_value, type: :text    # default_options[:type] is a backend option, so it must be passed to the `backend` plugin
 
     reader                             # Explicitly declare readers,
@@ -40,9 +40,10 @@ Mobility.configure do |config|
     active_record                      # You must now also explicitly ask for ActiveRecord (or Sequel)
 
     query                              # i18n is the default scope
-    fallbacks
     cache                              # previously implicit
+    fallbacks
     presence                           # previously implicit
+    default                            # previously implicit
   end
 end
 ```
