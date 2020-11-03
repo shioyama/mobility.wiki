@@ -48,6 +48,10 @@ Mobility.configure do
 end
 ```
 
+If you get an exception about an invalid option key, there are two possible issues:
+- you are passing a key, say `dirty: true`, but you have not enabled the `dirty` plugin (just add `dirty` in the list above
+- you are passing a key for a backend, but the backend does not accept that key. A common case of this is passing `type` to a backend other than KeyValue, since no other backends define a `type`, and Mobility will now see this and complain.
+
 ## Details of what changed
 
 ### Configuration
