@@ -98,3 +98,21 @@ Mobility.configure do |config|
   end
 end
 ```
+
+### Options are validated against plugins and backend options
+
+Previously, you could pass any options to `translates` and if they were not used, they would be ignored. Now Mobility will complain if it sees a key it does not expect.
+
+There are two contexts where this may happen, the first is when calling `translates` (or `Mobility::Translations.new`) and passing an option like `dirty`, but without actually enabling the `dirty` plugin. In this case, just add `dirty` to the list of plugins in `Mobility.configure`.
+
+The second is if you pass an option to the backend in your configuration, but the backend does not accept that option. e.g.
+
+```ruby
+Mobility.configure do
+  plugins do
+    backend :key_value, foo: 'bar'
+  end
+end
+```
+
+`foo` is not an option of the KeyValue backend, so Mobility will blow up with an exception. Just remove it. A common case of this is passing `type` to a backend other than the KeyValue backend.
