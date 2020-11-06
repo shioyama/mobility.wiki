@@ -15,6 +15,26 @@ Edit `config/initializers/mobility.rb` and change the default backend to `table`
 
 Although not required, it is also recommended to enable <a href="#locale-accessors">locale accessors</a> for use with the dirty plugin, and set `I18n.available_locales`.
 
+Here is what your configuration should look like:
+
+_Mobility 1.0_
+
+```diff
+ Mobility.configure do
+   plugins do
++    backend :table
+-    backend :key_value
+
+     # default plugins
+
++    dirty
++    locale_accessors # recommended
+   end
+ end
+```
+
+_Mobility 0.8_
+
 ``` diff
  Mobility.configure do |config|
 +  config.default_backend = :table
@@ -50,6 +70,19 @@ Alternatively, you can just extend Mobility from `ApplicationRecord` (but extend
 
 If you were using fallbacks, also turn them on in mobility:
 
+_Mobility 1.0_
+
+```diff
+Mobility.configure do
+  plugins do
+     # ...
++    fallbacks { en: :ja, ja: :en } # or whatver fallbacks you had in Globalize
+  end
+end
+```
+
+_Mobility 0.8_
+
 ``` diff
  Mobility.configure do |config|
    config.default_backend = :table
@@ -65,6 +98,19 @@ Note that fallbacks (like all options) can be customized for each model, by pass
 # Dirty Tracking
 
 Mobility supports tracking changed (translated) attributes like Globalize. To enable this, enable the `dirty` option in your mobility initializer (as mentioned above).
+
+_Mobility 1.0_
+
+```diff
+ Mobility.configure do
+   plugins do
+     # ...
++    dirty
+   end
+ end
+```
+
+_Mobility 0.8_
 
 ```diff
  Mobility.configure do |config|
@@ -95,6 +141,19 @@ To use this, first remove globalize-accessors from your Gemfile
 ```
 
 Then turn on the `locale_accessors` plugin in your mobility initializer:
+
+_Mobility 1.0_
+
+```diff
+ Mobility.configure do
+   plugins do
+     # ...
++    locale_accessors
+   end
+ end
+```
+
+_Mobility 0.8_
 
 ``` diff
  Mobility.configure do |config|
@@ -148,7 +207,20 @@ rails generate mobility:translations post title:string content:text
 
 # Querying
 
-Mobility supports querying on translated attributes like Globalize. However, unlike Globalize, this is not enabled by default. To query on translated attributes, you need to use the `i18n` scope (the name of this scope can be customized using the `query_method` configuration option):
+Mobility supports querying on translated attributes like Globalize. However, unlike Globalize, this is not enabled by default. To query on translated attributes, you must enable the `query` plugin and (optionally) set the name of the i18n query scope:
+
+_Mobility 1.0_
+
+```diff
+ Mobility.configure do
+   plugins do
+     # ...
+     query # uses default i18n scope, or customize by passing the name of the scope as argument
+   end
+ end
+```
+
+(For Mobility 0.8 and earlier, the `query` plugin is enabled by default.)
 
 ```ruby
 Post.i18n.where(title: "foo")
