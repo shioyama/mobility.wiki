@@ -317,7 +317,7 @@ Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/
  Mobility.configure do
    plugins do
      # ...
-     uniqueness_validation
++    uniqueness_validation
    end
  end
 ```
