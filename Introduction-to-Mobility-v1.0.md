@@ -44,6 +44,7 @@ Mobility.configure do
     fallbacks
     presence                           # previously implicit
     default                            # previously implicit
+    # attribute_methods                # uncomment this to get methods like `translated_attributes`
   end
 end
 ```
