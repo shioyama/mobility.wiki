@@ -311,18 +311,7 @@ See the [readme section on querying](https://github.com/shioyama/mobility#queryi
 
 # Uniqueness Validation
 
-Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize, which (as of Mobility 1.0) must be enabled by including the `uniqueness_validation` plugin:
-
-```diff
- Mobility.configure do
-   plugins do
-     # ...
-+    uniqueness_validation
-   end
- end
-```
-
-Unlike Globalize, uniqueness validation in Mobility does not use monkey-patching. This means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
+Mobility has a [uniqueness validator](https://github.com/shioyama/mobility/blob/master/lib/mobility/active_record/uniqueness_validator.rb) like Globalize. Unlike Globalize, uniqueness validation in Mobility does not use monkey-patching. This means that in order for it to work, you need to call `validates` *after* you extend Mobility, like this:
 
 ```ruby
 class Post < ApplicationRecord
