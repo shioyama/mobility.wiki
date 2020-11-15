@@ -54,7 +54,7 @@ To add a prefix/suffix to the attribute name when generating the column name (as
 ```ruby
 class Post < ApplicationRecord
   extend Mobility
-  translates :title, :content, column_suffix: `_i18n`
+  translates :title, :content, column_suffix: '_i18n'
 end
 ```
 
