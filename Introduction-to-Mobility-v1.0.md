@@ -66,17 +66,17 @@ With 1.0, everything is centralized around plugins, none of which are included u
 So while the syntax _looks_ similar, when you now call:
 
 ```ruby
-Mobility.configure do |config|
+Mobility.configure do
   # ...
 ```
 
-the `config` here is not a "Configuration" but an instance of `Mobility::Translations` (previously `Mobility::Attributes`), with some methods to declare and customize plugins. You call `config.plugins` to declare plugins, with optional default settings.
+... the context in the block here is an instance of `Mobility::Translations` (previously `Mobility::Attributes`), with some methods to declare and customize plugins. You call `plugins` to declare plugins, with optional default settings.
 
 Here is how we would set the default backend to `:key_value` and enable fallbacks and dirty tracking:
 
 ```ruby
-Mobility.configure do |config|
-  config.plugins do
+Mobility.configure do
+  plugins do
     backend :key_value
     fallbacks
     dirty
