@@ -118,7 +118,7 @@ end
 
 `foo` is not an option of the KeyValue backend, so Mobility will blow up with an exception. Just remove it. A common case of this is passing `type` to a backend other than the KeyValue backend.
 
-### Some (mostly internal) Namespaces have changed
+### Some (mostly internal) namespaces have changed
 
 Previously, backends used namespaces like `Mobility::ActiveRecord`, `Mobility::Arel` and `Mobility::Sequel`. As of 1.0, the top namespace is kept very minimal with everything specific going under `Mobility::Plugins` and/or `Mobility::Backends`. Aside from keeping Mobility clean, it also avoids naming conflicts with other gems (see [#258](https://github.com/shioyama/mobility/issues/258)).
 
