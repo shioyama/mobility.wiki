@@ -91,8 +91,8 @@ Plugins can have dependencies and those dependencies will be resolved inside the
 In the same spirit of making things more explicit, Mobility no longer inspects constants to figure out which ORM you're using; instead, you just declare the `active_record` or `sequel` plugin:
 
 ```ruby
-Mobility.configure do |config|
-  config.plugins do
+Mobility.configure do
+  plugins do
     backend :key_value
     active_record # or sequel
     # ...
