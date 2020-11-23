@@ -117,3 +117,17 @@ end
 ```
 
 `foo` is not an option of the KeyValue backend, so Mobility will blow up with an exception. Just remove it. A common case of this is passing `type` to a backend other than the KeyValue backend.
+
+### Some (mostly internal) Namespaces have changed
+
+Previously, backends used namespaces like `Mobility::ActiveRecord`, `Mobility::Arel` and `Mobility::Sequel`. As of 1.0, the top namespace is kept very minimal with everything specific going under `Mobility::Plugins` and/or `Mobility::Backends`. Aside from keeping Mobility clean, it also avoids naming conflicts with other gems (see [#258](https://github.com/shioyama/mobility/issues/258)).
+
+This _may_ affect you if you are referring to constants like `Mobility::ActiveRecord::TextTranslation` or `Mobility::ActiveRecord::StringTranslation` (in the KeyValue backend), or similar classes in Sequel.
+
+In general, if you get a `NameErrror`, the class name has probably changed to now be namespaced under `Mobility::Backends`, according to the backend that uses it:
+
+- `Mobility::ActiveRecord::StringTranslation` becomes `Mobility::Backends::ActiveRecord::KeyValue::StringTranslation`
+- `Mobility::ActiveRecord::TextTranslation` becomes `Mobility::Backends::ActiveRecord::Table::TextTranslation`
+- etc
+
+For other details, see changes in [#464](https://github.com/shioyama/mobility/pull/464).
