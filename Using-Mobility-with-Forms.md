@@ -2,12 +2,13 @@ A common use case involves translating content using a form (in Rails). Here we 
 
 ## Translations as Form Fields
 
-To show translations of a given attribute as separate fields in a form, you will first need to enable the LocaleAccessors plugin on the attribute:
+To show translations of a given attribute as separate fields in a form, you will first need to enable the LocaleAccessors plugin:
 
 ```ruby
-class Post < ApplicationRecord
-  extend Mobility
-  translates :title, locale_accessors: true
+Mobility.configure do
+  plugins do
+    locale_accessors
+  end
 end
 ```
 
