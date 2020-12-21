@@ -2,7 +2,7 @@ Mobility does a lot of different things under the hood, many of which may not be
 
 One of the main points of confusion is about the whole concept of a "backend", what the different backends are, their relative strengths and weaknesses, and how each should be used. In the sections below, we introduce the idea of a backend in detail and explain each of the backends Mobility provides out-of-the-box.
 
-(If you are coming from Globalize, you may want to skip to the [[Table Backend]] section.)
+(If you are coming from Globalize, you may want to skip to the [[Migrating from Globalize]] section.)
 
 - [[Introduction to Mobility Backends]]
 - Backends:
