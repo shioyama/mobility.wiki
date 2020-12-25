@@ -4,7 +4,7 @@ This page documents changes (mostly in configuration) between the latest 0.8 rel
 
 If you just want to update to 1.0 from an earlier version, update your `Mobility.configure` code to look like the one [in the new initializer template](https://github.com/shioyama/mobility/blob/970175e2ff53ac0d38383812a851c436d1f4194d/lib/rails/generators/mobility/templates/initializer.rb#L1).
 
-Previously, inside the `Mobility.configure` block, you would call various configuration methods on the `config`. Instead, you now call `config.plugins` and in a block explicitly declare each plugin you want to use, along with any default (this replaces the `default_options` hash).
+Previously, inside the `Mobility.configure` block, you would call various configuration methods on the `config`. Instead, you now call `plugins` and in a block explicitly declare each plugin you want to use, along with any default (this replaces the `default_options` hash).
 
 So suppose you had a configuration like this (in 0.8.x):
 
