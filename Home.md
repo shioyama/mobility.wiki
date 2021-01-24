@@ -14,3 +14,8 @@ One of the main points of confusion is about the whole concept of a "backend", w
 - Other topics
   - [[Using Mobility with Forms]]
   - [[Migrating from Globalize]]
+- Tutorials
+  - [Polyglot content in a rails app](https://revs.runtime-revolution.com/polyglot-content-in-a-rails-app-aed823854955)
+  - [Translating with Mobility](https://dejimata.com/2017/3/3/translating-with-mobility)
+  - [JSONify your Ruby Translations](https://dejimata.com/2018/3/20/jsonify-your-ruby-translations)
+  - [Storing Rails translations in database with Mobility](https://lokalise.com/blog/storing-rails-translations-in-database-with-mobility/)
