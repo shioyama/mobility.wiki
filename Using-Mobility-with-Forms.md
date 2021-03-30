@@ -44,11 +44,14 @@ class PostsController < ApplicationController
 
   private
 
-  def permitted_params
-    params.require(:post).permit(I18n.available_locales.map { |l|
-      :"title_#{Mobility.normalize_locale(l)}"
-    })
+  def post_params
+    translated_params = (I18n.available_locales.map do |l|
+      [:"title_#{Mobility.normalize_locale(l)}"]
+      end.flatten)
+    params.require(:post).permit(:date, [...], translated_params )
   end
+
+
 end
 ````
 
