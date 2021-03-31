@@ -14,7 +14,7 @@ One of the main points of confusion is about the whole concept of a "backend", w
 - Other topics
   - [[Using Mobility with Forms]]
   - [[Migrating from Globalize]]
-  - [[Integration with Rails Action Text]]
+  - [[Integrating with Rails Action Text]]
 - Tutorials
   - [Polyglot content in a rails app](https://revs.runtime-revolution.com/polyglot-content-in-a-rails-app-aed823854955)
   - [Translating with Mobility](https://dejimata.com/2017/3/3/translating-with-mobility)
