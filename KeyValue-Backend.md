@@ -211,3 +211,7 @@ Post.i18n.where(title: "foo").eager_load(:string_translations, :text_translation
 ```
 
 (Note that if you try to eager-load one of these associations but you do not actually have any translated attributes of the corresponding type, you will get an error from ActiveRecord.)
+
+## Action Text
+
+An extension of the KeyValue backend can be used to [translate Rails Action Text rich text](https://github.com/shioyama/mobility/wiki/Integration-with-Rails-Action-Text).
