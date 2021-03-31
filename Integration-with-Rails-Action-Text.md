@@ -1,0 +1,1 @@
+See [mobility-actiontext](https://github.com/sedubois/mobility-actiontext) to translate Rails [Action Text](https://guides.rubyonrails.org/action_text_overview.html) rich text with Mobility.
