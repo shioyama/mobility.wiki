@@ -18,7 +18,7 @@ Assuming you have set `I18n.available_locales`, you can then create a form like 
 <%= form_for @post do |f| %>
   <% I18n.available_locales.each do |locale| %>
     <div>
-      <% name = "title_#{Mobility.normalize_locale(locale)}" %>
+      <% name = "name_#{Mobility.normalize_locale(locale)}" %>
       <%= f.label name %>
       <%= f.text_field name %>
     </div>
