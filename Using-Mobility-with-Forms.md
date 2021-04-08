@@ -46,7 +46,7 @@ class PostsController < ApplicationController
 
   def post_params
     translated_params = (I18n.available_locales.map do |l|
-      [:"title_#{Mobility.normalize_locale(l)}"]
+      [:"name_#{Mobility.normalize_locale(l)}"]
       end.flatten)
     params.require(:post).permit(:date, [...], translated_params )
   end
