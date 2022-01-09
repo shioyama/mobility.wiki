@@ -33,17 +33,18 @@ end
 
 Translated attributes `title` and `content` are now available. Mobility will now save the values of `title` and `content` in a depth-2 hash where the first level keys are locales.
 
-You can see the hash using `read_attribute`:
+Since translations are now stored in just a single database column, you can see the translations for both attributes by simply accessing the `translations` column:
 
 ```ruby
 post = Post.create(title: "foo")
 post.title
 #=> "foo"
+post.content = "bar"
 Mobility.with_locale(:ja) { post.title = "あああ" }
 post.save
 post = Post.first
-post.read_attribute(:title)
-#=> {"en"=> {"title"=>"foo"}, "ja"=>{"title"=>"あああ"}}
+post.translations
+#=> {"en"=>{"title"=>"foo", "content"=>"bar"}, "ja"=>{"title"=>"あああ"}}
 ```
 
 Like other backends, you can also query on these translated attributes using the `i18n` scope/dataset.
