@@ -76,7 +76,7 @@ _Mobility 1.0_
 Mobility.configure do
   plugins do
      # ...
-+    fallbacks { en: :ja, ja: :en } # or whatver fallbacks you had in Globalize
++    fallbacks { en: :ja, ja: :en } # or whatever fallbacks you had in Globalize
   end
 end
 ```
