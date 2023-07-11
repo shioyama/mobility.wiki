@@ -215,3 +215,13 @@ Post.i18n.where(title: "foo").eager_load(:string_translations, :text_translation
 ## Action Text
 
 An extension of the KeyValue backend can be used to [translate Rails Action Text rich text](https://github.com/shioyama/mobility/wiki/Integrating-with-Rails-Action-Text).
+
+## UUIDs
+
+If you are using UUIDs that are not integers (e.g. in Postgres they are strings) you likely need to run a migration to change the translatable_id columns to be the correct UUID type. For example:  
+```
+def change
+    change_column :mobility_string_translations, :translatable_id, :string
+    change_column :mobility_text_translations, :translatable_id, :string
+  end
+```
