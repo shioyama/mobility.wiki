@@ -20,3 +20,4 @@ One of the main points of confusion is about the whole concept of a "backend", w
   - [Translating with Mobility](https://dejimata.com/2017/3/3/translating-with-mobility)
   - [JSONify your Ruby Translations](https://dejimata.com/2018/3/20/jsonify-your-ruby-translations)
   - [Storing Rails translations in database with Mobility](https://lokalise.com/blog/storing-rails-translations-in-database-with-mobility/)
+  - [How to migrate from KeyValue to Container backend](https://alec-c4.com/posts/2024-07-11-mobility-migrate-backends)
