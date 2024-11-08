@@ -36,7 +36,7 @@ In your controller, you will need to permit these translated attributes otherwis
 class PostsController < ApplicationController
   def update
     # ...
-    @post.update(permitted_params)
+    @post.update(post_params)
     # ...
   end
 
@@ -46,14 +46,16 @@ class PostsController < ApplicationController
 
   def post_params
     translated_params = (I18n.available_locales.map do |l|
-      [:"name_#{Mobility.normalize_locale(l)}"]
+      [:"name_#{Mobility.normalize_locale(l)}", :"description_#{Mobility.normalize_locale(l)}"]
       end.flatten)
-    params.require(:post).permit(:date, [...], translated_params )
+    params.require(:post).permit(translated_params, :date, [...], pictures[] )
   end
 
 
 end
 ````
+*note: `translated params` being an array, needs to be before keyword arguments, particularly if one is loading arrays for the object*
+
 
 ## Fallbacks / Default
 
